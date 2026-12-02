@@ -75,7 +75,7 @@ class PelangganASeeder extends Seeder
             [
                 'judul' => 'Ngopi Sore Varya',
                 'deskripsi' => 'Nikmati potongan harga untuk semua kopi susu setiap hari pukul 15.00-18.00.',
-                'gambar' => 'images/menus/caramel-macchiato.jpg',
+                'gambar' => 'images/promos/unggahan-promo-bCtwFxGN2CKKHCLvqqcuNcyg.jpeg',
                 'urutan' => 1,
                 'aktif' => true,
                 'mulai' => '2026-10-01',
@@ -84,7 +84,7 @@ class PelangganASeeder extends Seeder
             [
                 'judul' => 'Paket Nongkrong',
                 'deskripsi' => 'Dua kopi pilihan plus satu camilan favorit untuk teman ngobrol sore ini.',
-                'gambar' => 'images/menus/roti-bakar-mix.jpg',
+                'gambar' => 'images/promos/unggahan-promo-rjUCYy9fqVaII8EmUb8hWV4P.jpg',
                 'urutan' => 2,
                 'aktif' => true,
                 'mulai' => '2026-10-05',
@@ -93,7 +93,7 @@ class PelangganASeeder extends Seeder
             [
                 'judul' => 'Matcha Season',
                 'deskripsi' => 'Varian matcha creamy dengan harga spesial selama musim hujan.',
-                'gambar' => 'images/menus/matcha-creamy.jpg',
+                'gambar' => 'images/promos/unggahan-promo-yyrl4f8kitt5RUSDWHpB2VAt.png',
                 'urutan' => 3,
                 'aktif' => true,
                 'mulai' => '2026-10-10',
@@ -120,6 +120,7 @@ class PelangganASeeder extends Seeder
                 'alamat' => 'Jl. Raya Wonokromo No.16, Wonokromo, Kec. Wonokromo, Surabaya, Jawa Timur 60243',
                 'maps_url' => 'https://maps.google.com/?q=Kedai+Kopi+Varya+Wonokromo+Surabaya',
                 'maps_embed' => null,
+                'foto_tentang' => 'images/toko/unggahan-iqMXjn7n4CK62ea73GEplpBy.webp',
                 'telepon' => '+62 812 3456 7890',
                 'whatsapp' => '6281234567890',
                 'instagram' => '@kedaikopivarya',
