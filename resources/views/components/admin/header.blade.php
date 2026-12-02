@@ -41,12 +41,13 @@
             <span class="hidden h-8 w-px bg-line-strong/70 xl:block" aria-hidden="true"></span>
 
             <a href="{{ route('admin.store') }}"
+               aria-label="Buka Informasi Toko"
                class="inline-flex items-center gap-2 rounded-md border-2 border-ink bg-admin-panel px-3 py-2 shadow-[3px_3px_0_0_#1b1c1d] transition-transform hover:-translate-y-0.5 sm:px-4">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-4 3-6 7-6s6.3 2 7 6"/>
                 </svg>
-                <span class="tag text-[11px] font-bold">Admin</span>
+                <span class="tag hidden text-[11px] font-bold sm:inline">Admin</span>
             </a>
         </div>
     </div>

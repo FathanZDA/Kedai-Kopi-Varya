@@ -345,6 +345,84 @@
     }
 
     /*
+    | Tabel responsif: di bawah lg setiap baris menjadi kartu bertumpuk.
+    | Label kolom diambil dari atribut data-label pada setiap <td>.
+    */
+    @media (max-width: 1023.98px) {
+        .tabel-kartu {
+            display: block;
+            width: 100%;
+            min-width: 0 !important;
+        }
+
+        .tabel-kartu thead {
+            display: none;
+        }
+
+        .tabel-kartu tbody {
+            display: block;
+            padding: 0.75rem;
+        }
+
+        .tabel-kartu tr {
+            display: block;
+            margin-bottom: 0.85rem;
+            border: 2px solid var(--color-ink);
+            border-radius: 8px;
+            box-shadow: 3px 3px 0 0 var(--color-ink);
+            overflow: hidden;
+        }
+
+        .tabel-kartu tr[hidden] {
+            display: none;
+        }
+
+        .tabel-kartu tr:last-child {
+            margin-bottom: 0;
+        }
+
+        .tabel-kartu td {
+            display: block;
+            width: 100%;
+            max-width: none;
+            padding: 0.6rem 0.9rem !important;
+            border-bottom: 1px dashed var(--color-line-strong);
+            text-align: left !important;
+        }
+
+        .tabel-kartu td:last-child {
+            border-bottom: 0;
+        }
+
+        .tabel-kartu td::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 0.2rem;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .tabel-kartu td:not([data-label])::before,
+        .tabel-kartu td[data-label='']::before,
+        .tabel-kartu td[colspan]::before {
+            display: none;
+        }
+
+        .tabel-kartu td[colspan] {
+            text-align: center !important;
+        }
+
+        .tabel-kartu td[data-label='Aksi'] > div {
+            flex-wrap: wrap;
+            justify-content: flex-start !important;
+        }
+    }
+
+    /*
     | Kartu "Paling Banyak Terjual" di dashboard: nama menu dan jumlah
     | terjual berganti tiap 2 detik. Slide ditumpuk absolut di dalam wadah
     | ber-tinggi tetap agar kartu tidak berubah tinggi (tanpa layout shift).

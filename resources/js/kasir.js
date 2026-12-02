@@ -383,6 +383,37 @@ function initBuatPesanan() {
     const orderError = root.querySelector('[data-order-error]');
     const openPaymentButton = root.querySelector('[data-open-payment]');
 
+    const orderPanel = root.querySelector('[data-order-panel]');
+    const orderPanelBackdrop = root.querySelector('[data-order-panel-backdrop]');
+    const orderPanelOpen = root.querySelector('[data-order-panel-open]');
+    const orderPanelClose = root.querySelector('[data-order-panel-close]');
+    const orderBarCount = root.querySelector('[data-order-bar-count]');
+    const orderBarTotal = root.querySelector('[data-order-bar-total]');
+
+    const setOrderPanel = (open) => {
+        if (!orderPanel) return;
+
+        orderPanel.classList.toggle('translate-y-full', !open);
+        if (orderPanelBackdrop) orderPanelBackdrop.hidden = !open;
+        document.body.classList.toggle('overflow-hidden', open);
+
+        if (open) orderPanelClose?.focus({ preventScroll: true });
+    };
+
+    orderPanelOpen?.addEventListener('click', () => setOrderPanel(true));
+    orderPanelClose?.addEventListener('click', () => setOrderPanel(false));
+    orderPanelBackdrop?.addEventListener('click', () => setOrderPanel(false));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && orderPanelBackdrop && !orderPanelBackdrop.hidden) {
+            setOrderPanel(false);
+        }
+    });
+
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
+        if (event.matches) setOrderPanel(false);
+    });
+
     const clearCartDialog = root.querySelector('[data-clear-cart-dialog]');
     const clearCartCount = root.querySelector('[data-clear-cart-count]');
 
@@ -513,9 +544,9 @@ function initBuatPesanan() {
                 </button>
 
                 <div class="flex items-stretch overflow-hidden rounded border-2 border-ink bg-white shadow-[1px_1px_0_0_#1b1c1d]">
-                    <button type="button" data-cart-minus class="grid w-7 place-items-center text-sm font-bold transition-colors hover:bg-varya-light" aria-label="Kurangi jumlah ${escapeHtml(item.name)}">−</button>
-                    <span class="tag flex w-7 items-center justify-center text-[12px] font-bold">${item.qty}</span>
-                    <button type="button" data-cart-plus class="grid w-7 place-items-center border-l-2 border-ink bg-varya-dark text-sm font-bold text-white transition-colors hover:bg-varya" aria-label="Tambah jumlah ${escapeHtml(item.name)}">+</button>
+                    <button type="button" data-cart-minus class="grid h-9 w-9 place-items-center text-sm font-bold transition-colors hover:bg-varya-light" aria-label="Kurangi jumlah ${escapeHtml(item.name)}">−</button>
+                    <span class="tag flex h-9 w-9 items-center justify-center text-[12px] font-bold">${item.qty}</span>
+                    <button type="button" data-cart-plus class="grid h-9 w-9 place-items-center border-l-2 border-ink bg-varya-dark text-sm font-bold text-white transition-colors hover:bg-varya" aria-label="Tambah jumlah ${escapeHtml(item.name)}">+</button>
                 </div>
             </div>
         </div>`;
@@ -534,6 +565,8 @@ function initBuatPesanan() {
         if (cartCount) cartCount.textContent = count;
         if (cartSubtotal) cartSubtotal.textContent = rupiah(total);
         if (cartTotal) cartTotal.textContent = rupiah(total);
+        if (orderBarCount) orderBarCount.textContent = count;
+        if (orderBarTotal) orderBarTotal.textContent = rupiah(total);
     };
 
     const addToCart = (card) => {
@@ -1117,14 +1150,14 @@ function initPesananMasuk() {
         }
 
         return `<tr class="${rowTint} align-top transition-colors hover:bg-[#f8f6ee]" data-order-row data-order-id="${escapeHtml(order.id)}">
-            <td class="px-4 py-4">
+            <td class="px-4 py-4" data-label="No. Urut">
                 <span class="tag inline-flex min-w-10 items-center justify-center rounded border-2 border-ink bg-varya-light px-2 py-1 text-[12px] font-bold text-varya-dark">
                     ${order.queue ? `#${escapeHtml(order.queue)}` : '—'}
                 </span>
                 <p class="tag mt-1 text-[12px] text-muted">${escapeHtml(order.queue ? order.code : 'Belum dibayar')}</p>
             </td>
 
-            <td class="px-3 py-4">
+            <td class="px-3 py-4" data-label="Status Order">
                 <span class="tag inline-flex items-center gap-1.5 rounded border-2 px-2 py-1 text-[12px] font-bold ${status.pill}">
                     <span class="h-1.5 w-1.5 rounded-full ${status.dot}" aria-hidden="true"></span>
                     ${status.label}
@@ -1134,19 +1167,19 @@ function initPesananMasuk() {
                 </span>
             </td>
 
-            <td class="px-3 py-4">
+            <td class="px-3 py-4" data-label="Pelanggan">
                 <p class="font-display text-[13px] leading-tight font-extrabold">${escapeHtml(order.customer)}</p>
                 <p class="tag mt-1 text-[12px] text-muted">${order.source === 'qr' ? 'QR Pelanggan' : 'Kasir'}</p>
             </td>
 
-            <td class="max-w-[340px] px-3 py-4">
+            <td class="max-w-[340px] px-3 py-4" data-label="Item Pesanan">
                 <p class="font-display text-[12px] leading-snug font-bold">${escapeHtml(shownNames)}${escapeHtml(extraNames)}</p>
                 <p class="tag mt-1 text-[12px] leading-relaxed text-muted">
                     ${(order.items ?? []).length} Menu (${quantity} Item)${notes}
                 </p>
             </td>
 
-            <td class="px-3 py-4">
+            <td class="px-3 py-4" data-label="Pembayaran">
                 <span class="tag inline-flex items-center gap-1 rounded border-2 border-ink bg-[#f0eee3] px-2 py-1 text-[12px] font-bold text-ink">
                     ${paymentIcon(order.payment)}
                     ${escapeHtml(order.payment_label)}
@@ -1156,7 +1189,7 @@ function initPesananMasuk() {
                 </span>
             </td>
 
-            <td class="px-4 py-4 text-right">
+            <td class="px-4 py-4 text-right" data-label="Aksi">
                 <div class="flex flex-wrap items-center justify-end gap-1.5">
                     ${actions}
                 </div>

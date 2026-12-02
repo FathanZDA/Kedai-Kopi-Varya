@@ -92,7 +92,7 @@
             <div class="kasir-stripes h-3" aria-hidden="true"></div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[1000px] border-collapse text-left">
+                <table class="tabel-kartu w-full min-w-[1000px] border-collapse text-left">
                     <thead class="bg-kasir-head">
                         <tr class="border-b-2 border-ink">
                             <th scope="col" class="tag w-[70px] px-4 py-3 text-[12px] font-bold text-ink-soft">// No</th>
@@ -113,13 +113,13 @@
                                 data-menu-category="{{ $menu['category_label'] }}"
                                 data-menu-search="{{ \Illuminate\Support\Str::lower($menu['name'].' '.$menu['spec'].' '.$menu['category_label']) }}"
                                 data-available="{{ $menu['available'] ? '1' : '0' }}">
-                                <td class="px-4 py-3.5">
+                                <td class="px-4 py-3.5" data-label="No">
                                     <span class="tag inline-flex min-w-9 items-center justify-center rounded border-2 border-ink bg-varya-light px-2 py-1 text-[12px] font-bold text-varya-dark">
                                         #{{ str_pad((string) ($loop->index + 1), 2, '0', STR_PAD_LEFT) }}
                                     </span>
                                 </td>
 
-                                <td class="px-3 py-3.5">
+                                <td class="px-3 py-3.5" data-label="Menu &amp; Spesifikasi">
                                     <div class="flex items-center gap-3">
                                         <img src="{{ asset($menu['image']) }}"
                                              alt="{{ $menu['name'] }}"
@@ -146,17 +146,17 @@
                                     </div>
                                 </td>
 
-                                <td class="px-3 py-3.5">
+                                <td class="px-3 py-3.5" data-label="Kategori">
                                     <span class="tag inline-block rounded border-2 border-line-strong bg-[#f0eee3] px-2.5 py-1 text-[12px] font-bold text-ink-soft">
                                         {{ $menu['category_label'] }}
                                     </span>
                                 </td>
 
-                                <td class="px-3 py-3.5">
+                                <td class="px-3 py-3.5" data-label="Harga">
                                     <span class="font-display text-[14px] font-bold text-ink">{{ $formatRupiah($menu['price']) }}</span>
                                 </td>
 
-                                <td class="px-3 py-3.5">
+                                <td class="px-3 py-3.5" data-label="Status">
                                     <span data-menu-status
                                           @class([
                                               'tag inline-flex items-center gap-1.5 rounded border-2 px-2.5 py-1 text-[12px] font-bold',
@@ -172,7 +172,7 @@
                                     </span>
                                 </td>
 
-                                <td class="px-4 py-3.5 text-right">
+                                <td class="px-4 py-3.5 text-right" data-label="Aksi">
                                     <button type="button"
                                             data-toggle-menu
                                             @class([

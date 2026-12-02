@@ -139,7 +139,7 @@
             <div class="admin-stripes h-3" aria-hidden="true"></div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[1160px] border-collapse text-left">
+                <table class="tabel-kartu w-full min-w-[1160px] border-collapse text-left">
                     <thead class="bg-admin-head">
                         <tr class="border-b-2 border-ink">
                             <th scope="col" class="tag w-[76px] px-4 py-3 text-[12px] font-bold text-ink-soft">Foto</th>

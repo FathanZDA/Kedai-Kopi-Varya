@@ -600,13 +600,13 @@ function initMenuList() {
 
     const menuRow = (menu) => `
         <tr data-admin-menu-row data-menu-id="${escapeHtml(menu.id)}" class="align-top transition-colors hover:bg-varya-light/15">
-            <td class="px-4 py-3">
+            <td class="px-4 py-3" data-label="Foto">
                 <img src="${escapeHtml(menu.image)}"
                      alt="${escapeHtml(menu.name)}"
                      loading="lazy"
                      class="h-12 w-12 rounded border-2 border-ink object-cover ${menu.available ? '' : 'grayscale'}">
             </td>
-            <td class="px-3 py-3">
+            <td class="px-3 py-3" data-label="Nama Menu">
                 <div class="flex flex-wrap items-center gap-2">
                     <p class="font-display text-[14px] leading-tight font-extrabold">${escapeHtml(menu.name)}</p>
                     ${!menu.available ? '<span class="tag rounded bg-brown px-1.5 py-0.5 text-[12px] font-bold text-white">Habis</span>' : ''}
@@ -615,15 +615,15 @@ function initMenuList() {
                 <p class="mt-1 line-clamp-2 max-w-[390px] font-serif text-[13px] leading-relaxed text-ink-soft">${escapeHtml(menu.description)}</p>
                 <p class="tag mt-1 text-[12px] text-muted">${escapeHtml(menu.sku)}</p>
             </td>
-            <td class="px-3 py-3">
+            <td class="px-3 py-3" data-label="Kategori">
                 <span class="tag inline-block rounded border-2 border-line-strong bg-[#f0eee3] px-2.5 py-1 text-[12px] font-bold text-ink-soft">
                     ${escapeHtml(menu.category_label)}
                 </span>
             </td>
-            <td class="px-3 py-3">
+            <td class="px-3 py-3" data-label="Harga">
                 <span class="font-display text-[14px] font-bold text-ink">${rupiah(menu.price)}</span>
             </td>
-            <td class="px-3 py-3">
+            <td class="px-3 py-3" data-label="Status Stok">
                 <button type="button"
                         data-admin-menu-toggle
                         title="Klik untuk mengubah ketersediaan"
@@ -636,7 +636,7 @@ function initMenuList() {
                     ${menu.available ? 'Tersedia' : 'Habis'}
                 </button>
             </td>
-            <td class="px-4 py-3">
+            <td class="px-4 py-3" data-label="Aksi">
                 <div class="flex items-center justify-end gap-1.5">
                     <a href="${ROUTES.menuEditBase}/${menu.id}/edit"
                        class="tag rounded border-2 border-ink bg-admin-panel px-2.5 py-1.5 text-[12px] font-bold transition-colors hover:bg-varya-light">
@@ -668,7 +668,7 @@ function initMenuList() {
         if (tbody) {
             tbody.innerHTML = visible.length > 0
                 ? visible.map(menuRow).join('')
-                : '<tr><td colspan="7" class="px-4 py-10 text-center font-serif text-sm text-muted">Tidak ada menu yang sesuai dengan filter.</td></tr>';
+                : '<tr><td colspan="6" class="px-4 py-10 text-center font-serif text-sm text-muted">Tidak ada menu yang sesuai dengan filter.</td></tr>';
         }
 
         if (record) {
@@ -1048,31 +1048,31 @@ function initReports() {
         return `
             <tr data-report-row data-report-id="${escapeHtml(transaction.id)}"
                 class="cursor-pointer align-top transition-colors hover:bg-varya-light/15">
-                <td class="px-4 py-3">
+                <td class="px-4 py-3" data-label="Kode Pesanan">
                     <p class="font-mono text-[12px] leading-tight font-bold text-ink">#${escapeHtml(transaction.code)}</p>
                 </td>
-                <td class="px-3 py-3">
+                <td class="px-3 py-3" data-label="Antrean">
                     <p class="font-mono text-[12px] leading-tight text-ink-soft">${transaction.queue ? `#${escapeHtml(transaction.queue)}` : '—'}</p>
                 </td>
-                <td class="px-3 py-3">
+                <td class="px-3 py-3" data-label="Pelanggan">
                     <p class="font-display text-[12px] leading-tight font-extrabold">${escapeHtml(transaction.customer)}</p>
                     <p class="tag mt-1 text-[12px] text-muted">${escapeHtml(transaction.source_label)}</p>
                 </td>
-                <td class="px-3 py-3">
+                <td class="px-3 py-3" data-label="Total">
                     <p class="font-display text-[13px] leading-tight font-bold">${rupiah(transaction.total)}</p>
                 </td>
-                <td class="px-3 py-3">
+                <td class="px-3 py-3" data-label="Metode">
                     <span class="tag inline-block rounded border-2 px-2 py-1 text-[12px] font-bold ${methodMeta[transaction.method] ?? methodMeta.tunai}">
                         ${escapeHtml(transaction.method_label)}
                     </span>
                 </td>
-                <td class="px-3 py-3">
+                <td class="px-3 py-3" data-label="Status Bayar">
                     <span class="tag inline-flex items-center gap-1.5 rounded border-2 px-2 py-1 text-[12px] font-bold ${status.pill}">
                         <span class="h-1.5 w-1.5 rounded-full ${status.dot}"></span>
                         ${escapeHtml(status.label)}
                     </span>
                 </td>
-                <td class="px-4 py-3">
+                <td class="px-4 py-3" data-label="Tanggal &amp; Waktu">
                     <div class="flex items-center justify-between gap-2">
                         <p class="font-serif text-[13px] leading-tight text-ink-soft">${escapeHtml(transaction.datetime)}</p>
                         <button type="button" data-report-open

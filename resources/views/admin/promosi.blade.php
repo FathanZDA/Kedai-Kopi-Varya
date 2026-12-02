@@ -213,7 +213,7 @@
                             <p data-promo-error="description" @if (! $errors->has('deskripsi')) hidden @endif class="mt-1.5 font-mono text-[12px] font-bold text-rust">{{ $errors->first('deskripsi') }}</p>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
                                 <label for="promo-order" class="admin-label">Urutan Tampil</label>
                                 <input id="promo-order"
@@ -240,7 +240,7 @@
                             </label>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
                                 <label for="promo-start" class="admin-label">Periode Mulai</label>
                                 <input id="promo-start"
@@ -323,7 +323,7 @@
                                 Simpan &amp; Terapkan Foto
                             </button>
 
-                            <div class="mt-2 grid grid-cols-2 gap-2">
+                            <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 <button type="button" data-promo-reset class="admin-btn-secondary">Promosi Baru</button>
                                 <button type="button" data-promo-cancel-edit class="admin-btn-secondary" @if (! $editPromoId) hidden @endif>Batal Edit</button>
                             </div>
