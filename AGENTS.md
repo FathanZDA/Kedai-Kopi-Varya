@@ -216,7 +216,8 @@ Berhenti sebelum melanjutkan jika:
 - OS: Windows, XAMPP.
 - `npm.ps1` diblokir; gunakan `npm.cmd`.
 - `.env` memakai MySQL `kedai_varya`. `database/database.sqlite` sudah dihapus setelah dicek; jangan menambahkan konfigurasi SQLite baru.
-- Test memakai MySQL `kedai_varya_test`, bukan SQLite.
+- Test memakai MySQL `kedai_varya_test`, bukan SQLite. `php artisan test` menghapus dan membuat ulang isi database itu.
+- **Dump dulu sebelum operasi destruktif** (`migrate:fresh`, `migrate:refresh`, `db:wipe`, `db:seed` di `kedai_varya`): jalankan `mysqldump` untuk `kedai_varya` dan `kedai_varya_test` ke `storage/app/`, lalu salin ke luar proyek. `storage/app/` di-ignore git sehingga dump tidak ikut commit dan tidak melindungi data bila folder proyek hilang. Perintah lengkap, termasuk cara memulihkan, ada di `docs/HANDOFF.md` §7.1. Tanpa dump, data live (foto unggahan admin, transaksi) hilang permanen — ini penyebab insiden 1 Des 2026.
 - Webhook Midtrans didaftarkan di `routes/web.php` dengan pengecualian CSRF; tidak memakai `routes/api.php`. Panduan sandbox + ngrok ada di `docs/MIDTRANS-SETUP.md`.
 - Integrasi Midtrans memakai HTTP client Laravel (bukan SDK). Kredensial sandbox hanya ada di `.env`; tanpa `MIDTRANS_SERVER_KEY`, checkout menjawab `503` dan webhook `500`.
 - `README.md` adalah README proyek (setup, seed, test, catatan Midtrans). `.env.example` memuat placeholder `MIDTRANS_*` tanpa kredensial.

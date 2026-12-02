@@ -2,7 +2,7 @@
 
 Dokumen ini adalah **ringkasan serah-terima antar sesi**. `AGENTS.md` tetap aturan kerja utama dan `PRD.md` tetap sumber kebenaran. File ini hanya menjawab tiga hal: *di mana kita sekarang*, *apa yang belum*, dan *apa langkah berikutnya*.
 
-**Terakhir diperbarui:** 12 Nov 2026, rencana revisi dashboard/kasir/admin (R1–R7) disetujui user dan dicatat di §5.25; branch `perbaikan-s9-animasi-frontend` sudah digabung ke branch R7 (§5.25.8). R5, R4, R6, dan R3 sudah di-commit di branch `perbaikan-revisi-ui-r3-r6` (dua commit: kode + dokumen); **R1 grafik penjualan** sudah di-commit di branch `perbaikan-r1-grafik-penjualan` (dua commit: kode + dokumen); **R2 kartu terlaris selesai dan sudah di-commit** di branch `perbaikan-r2-kartu-terlaris` (dua commit: kode + dokumen) setelah direvisi sesuai Prompt 3 (kartu keempat tanpa gambar, slide 2 detik, grafik lebar penuh); **R1 direvisi menjadi grafik garis** dengan tinggi 300/360px dan sudah di-commit di branch `perbaikan-r1-grafik-garis` (`a01c0c6` kode, `b398806` dokumen). **R7 (regression + dokumen) selesai 12 Nov 2026**: 247 passed (1385 assertions), Pint bersih, build berhasil, QA grafik lolos; hasilnya ada di working tree branch yang sama dan **belum di-commit**. Sebelumnya: slice `perbaikan-ui-terlaris` (T1–T8) **sudah di-commit** di branch `perbaikan-pelanggan-dan-fitur-terlaris` (`34d5035`), di atas `main` yang memuat PR #1 `perbaikan-s8-regression-dokumen`. Slice ini mencakup: keterbacaan tipografi/kontras, banner promo (foto tetap terlihat, label “Wajib Coba! 🔥” berjarak di samping chip jam, judul tinta, indikator slide hijau), latar login tanpa garis diagonal, penanda **Terlaris** manual (`menus.terlaris`, F-75) beserta badge-nya, dan Tentang Kami dua panel **landscape** dengan bayangan keras kanan-bawah. S1–S8 tetap seperti sebelumnya; dashboard memakai periode default hari, minggu Senin-Minggu; navbar Pelanggan A mengikuti pola responsif Pelanggan B (`lg`); urutan promo memakai nomor unik dan form memakai `max(urutan) + 1`.
+**Terakhir diperbarui:** 2 Des 2026, **P1 selesai**: dump `kedai_varya` + `kedai_varya_test`, uji pulihkan ke DB sementara, dan prosedur backup dicatat di §7.1 + `AGENTS.md` §11 (hasil di §5.26.5; belum di-commit). Sebelumnya 1 Des 2026, rencana pemulihan data dan seeder pasca `migrate:fresh` (slice P1–P5) dicatat di §5.26. Sebelumnya 12 Nov 2026, rencana revisi dashboard/kasir/admin (R1–R7) disetujui user dan dicatat di §5.25; branch `perbaikan-s9-animasi-frontend` sudah digabung ke branch R7 (§5.25.8). R5, R4, R6, dan R3 sudah di-commit di branch `perbaikan-revisi-ui-r3-r6` (dua commit: kode + dokumen); **R1 grafik penjualan** sudah di-commit di branch `perbaikan-r1-grafik-penjualan` (dua commit: kode + dokumen); **R2 kartu terlaris selesai dan sudah di-commit** di branch `perbaikan-r2-kartu-terlaris` (dua commit: kode + dokumen) setelah direvisi sesuai Prompt 3 (kartu keempat tanpa gambar, slide 2 detik, grafik lebar penuh); **R1 direvisi menjadi grafik garis** dengan tinggi 300/360px dan sudah di-commit di branch `perbaikan-r1-grafik-garis` (`a01c0c6` kode, `b398806` dokumen). **R7 (regression + dokumen) selesai 12 Nov 2026**: 247 passed (1385 assertions), Pint bersih, build berhasil, QA grafik lolos; hasilnya ada di working tree branch yang sama dan **belum di-commit**. Sebelumnya: slice `perbaikan-ui-terlaris` (T1–T8) **sudah di-commit** di branch `perbaikan-pelanggan-dan-fitur-terlaris` (`34d5035`), di atas `main` yang memuat PR #1 `perbaikan-s8-regression-dokumen`. Slice ini mencakup: keterbacaan tipografi/kontras, banner promo (foto tetap terlihat, label “Wajib Coba! 🔥” berjarak di samping chip jam, judul tinta, indikator slide hijau), latar login tanpa garis diagonal, penanda **Terlaris** manual (`menus.terlaris`, F-75) beserta badge-nya, dan Tentang Kami dua panel **landscape** dengan bayangan keras kanan-bawah. S1–S8 tetap seperti sebelumnya; dashboard memakai periode default hari, minggu Senin-Minggu; navbar Pelanggan A mengikuti pola responsif Pelanggan B (`lg`); urutan promo memakai nomor unik dan form memakai `max(urutan) + 1`.
 
 ---
 
@@ -667,6 +667,79 @@ Delapan file berkonflik dan diputuskan begini: `docs/DECISIONS.md` + `docs/HANDO
 
 Verifikasi setelah merge: `php artisan test` **247 passed** (1385 assertions), `pint --test` 114 file bersih, `npm.cmd run build` berhasil (termasuk `landing-animations.js`), Blade ter-cache tanpa error, dan tidak ada lagi `data-admin-menu-terlaris` (R4 tetap berlaku). Catatan: jangan menjalankan `npm.cmd run build` bersamaan dengan `php artisan test` — build menimpa `public/build/manifest.json` dan membuat puluhan test `@vite` gagal palsu.
 
+## 5.26 Rencana pemulihan data dan seeder pasca `migrate:fresh` (P1–P5)
+
+**Status:** rencana disetujui user 1 Des 2026. Branch kerja: **`perbaikan-db-pasca-fresh`**, dipotong dari `main`. Satu slice satu commit, dokumen ikut di commit yang sama. **User yang commit dan push**; agent hanya mengerjakan dan mengarahkan.
+
+### 5.26.1 Latar dan akar masalah
+
+Pada 1 Des 2026 `php artisan migrate:fresh --seed` dijalankan di database `kedai_varya`. Semua tabel di-`DROP` lalu diisi ulang dari seeder, sehingga:
+
+- foto banner promosi kembali menunjuk `images/menus/...` (bukan foto unggahan admin),
+- `store_settings.foto_tentang` kembali `NULL` sehingga foto Tentang Kami hilang,
+- seluruh `orders`/`order_items`/`payments` hilang dan **tidak dapat dipulihkan** (tidak ada dump, binlog, atau seeder transaksi).
+
+Tautan foto sudah dipulihkan manual di DB (3 promo + foto Tentang Kami). Akar masalahnya bukan database rusak, melainkan **data live (unggahan admin) tidak pernah menjadi bagian repo**: `main` hanya menyimpan migration + seeder, sehingga `migrate:fresh --seed` selalu menghasilkan nilai default, bukan tampilan yang sedang dipakai. Rencana ini membalik arahnya: `main` yang disesuaikan agar mereproduksi tampilan yang benar.
+
+**Keputusan yang mengikat (jangan diubah tanpa persetujuan user):**
+
+| Topik | Keputusan |
+|---|---|
+| Arah sinkronisasi | DB live **tidak** diambil dari `main`; seeder yang disesuaikan mengikuti keadaan sekarang |
+| Katalog menu | Katalog 34 menu sesuai papan menu **tidak dikembalikan**; tetap 12 menu kanonik (permintaan user, 1 Des 2026) |
+| Tanggal promo | Dibuat **relatif** terhadap `now('Asia/Jakarta')`, bukan diperpanjang ke tahun tertentu, agar banner selalu berisi 3 slide dan test tidak kedaluwarsa |
+| Foto default seeder | Memakai berkas yang dilacak git. Pemetaan yang dipakai: promo *Ngopi Sore Varya* → `images/promos/unggahan-promo-bCtwFxGN2CKKHCLvqqcuNcyg.jpeg`, *Paket Nongkrong* → `images/promos/unggahan-promo-rjUCYy9fqVaII8EmUb8hWV4P.jpg`, *Matcha Season* → `images/promos/unggahan-promo-yyrl4f8kitt5RUSDWHpB2VAt.png`, dan `foto_tentang` → `images/toko/unggahan-iqMXjn7n4CK62ea73GEplPBy.webp`. Foto promo #1 perlu di-`git add` karena belum dilacak. |
+| Transaksi lama | Tidak dipulihkan. Laporan Terisi kembali dari transaksi baru |
+
+**Baseline sebelum slice:** `php artisan test` → **246 passed, 1 failed** (1383 assertions). Kegagalan: `PelangganATest::test_promo_aktif_dan_jam_toko_dibaca_dari_database` karena promo *Paket Nongkrong* di seeder berakhir 30 Nov 2026. `php vendor/bin/pint --test` → PASS 114 files. DSB: DB lokal `menus=12`, `promos=3`, `jam=7`, `users=2`, `orders=0`.
+
+### 5.26.2 Slice dan acceptance criteria
+
+Urutan kerja: **P1 → P2 → P3 → P4**, lalu **P5** hanya bila user menyetujui.
+
+| Urut | Slice | Pekerjaan | Acceptance |
+|---|---|---|---|
+| 1 | **P1** backup & prosedur keselamatan — ✅ **selesai 2 Des 2026** (§5.26.5) | `mysqldump` `kedai_varya` dan `kedai_varya_test` ke `storage/app/`; catat perintah + aturan “jangan `migrate:fresh` tanpa dump” di HANDOFF §7 dan `AGENTS.md` §11 | Berkas dump ada dan berukuran > 0; satu kali uji pulihkan ke database sementara `kedai_varya_restore` lalu database itu dihapus; tidak ada perubahan kode aplikasi |
+| 2 | **P2** seeder memakai foto yang dilacak git | `database/seeders/PelangganASeeder.php`: `promos[n].gambar` → 3 foto pada §5.26.1, `store_settings.foto_tentang` → foto toko; pastikan 4 berkas itu ada di git | Seeder dijalankan di `kedai_varya_test` → ketiga `promos.gambar` dan `foto_tentang` lolos `file_exists(public_path(...))`; beranda `/` dan `/tentang` tidak menampilkan gambar pecah; tidak ada berkas baru di luar `public/images/{promos,toko}` |
+| 3 | **P3** tanggal promo relatif | Ganti `mulai`/`berakhir` promo di seeder dengan `now('Asia/Jakarta')`: promo 1 `subMonths(2)`→`addMonths(6)`, promo 2 `subWeeks(3)`→`addMonths(4)`, promo 3 `subMonths(1)`→`null` | `Promo::query()->active()->count() === 3` pada tanggal berapa pun dalam 6 bulan ke depan; `test_promo_aktif_dan_jam_toko_dibaca_dari_database` lulus **tanpa** `travelTo`; `php artisan test` → **247 passed** |
+| 4 | **P4** regresi & dokumen | Jalankan seluruh verifikasi; perbarui `AGENTS.md` §2/§11, `docs/HANDOFF.md` §5.26/§7/§10, dan `docs/DOKUMENTASI-FITUR.md` §5.5 bila angka foto/seed berubah | `php artisan test` 247 passed, `pint --test` bersih, `npm.cmd run build` berhasil; dokumen menyatakan bahwa `main` mereproduksi foto promo + foto Tentang Kami; tidak ada perubahan perilaku aplikasi |
+| 5 | **P5** (opsional) bersihkan berkas yatim | Empat berkas tidak terpakai (`unggahan-promo-X6D0Q4iTidAQDTppNHZ4Z6QF.png`, `-cYgNWNioqRcINlUIf3k1BQQc.jpeg`, `-pMPSZnHG10yhEH1Hg7hU87oA.webp`, `-vPamQdlNUvTnfSVyGDant9zP.jpg`) diputuskan commit atau hapus setelah user memeriksa | Tidak ada baris DB yang menunjuk berkas terhapus; `git status` bersih dari duplikat gambar |
+
+### 5.26.3 Catatan teknis dan risiko
+
+- `PelangganASeeder` memakai `updateOrCreate` berdasarkan `judul` promo, jadi menjalankan `db:seed` setelah P2/P3 akan menimpa nilai lama dengan nilai baru — inilah yang diinginkan, tetapi **jangan** menjalankan `db:seed` di `kedai_varya` sebelum P1 (dump) selesai.
+- `Promo::scopeActive()` memakai `whereNull` + `whereDate`, sehingga tanggal relatif harus benar-benar tersimpan sebagai `Y-m-d` (kolom `date`, nullable). Kosongkan lewat `null`, jangan string kosong.
+- P2 tidak boleh mengubah `judul`, `deskripsi`, `urutan`, atau `aktif` promo; hanya `gambar` (dan `foto_tentang`).
+- Uji seeder di `kedai_varya_test`, bukan di `kedai_varya`.
+- Risiko yang diterima: bila foto `unggahan-*` kelak dihapus dari disk, banner jatuh ke gradien placeholder (`hero.blade.php` sudah memakai `file_exists`), bukan error 500.
+- Jangan menjalankan `npm.cmd run build` bersamaan dengan `php artisan test` (build menimpa `public/build/manifest.json`).
+
+### 5.26.4 Perintah branch (dijalankan user)
+
+```bash
+git switch main
+git pull                # opsional, bila remote dipakai
+git switch -c perbaikan-db-pasca-fresh
+```
+
+Commit per slice, mis. `git add database/seeders/PelangganASeeder.php docs/HANDOFF.md` lalu commit; selesaikan satu slice sebelum pindah ke slice berikutnya.
+
+### 5.26.5 Hasil P1 (2 Des 2026)
+
+Dikerjakan di branch `perbaikan-db-pasca-fresh`, **belum di-commit**. Tidak ada perubahan kode aplikasi.
+
+| Item | Hasil |
+|---|---|
+| Dump | `storage/app/kedai_varya-20261202-091121.sql` (28 KB) dan `storage/app/kedai_varya_test-20261202-091121.sql` (23 KB); keduanya di-ignore git (`storage/app/.gitignore` = `*`) sehingga **tidak** masuk commit |
+| Uji pulihkan | `kedai_varya_restore` dibuat, isi dump `kedai_varya` dipulihkan, diverifikasi: `menus=12`, `categories=3`, `promos=3` (ketiganya `images/promos/%`), `store_settings=1` (`foto_tentang` = `images/toko/unggahan-iqMXjn7n4CK62ea73GEplpBy.webp`), `store_hours=7`, `users=2`, `orders=0` |
+| Pembersihan | `kedai_varya_restore` dihapus (`SHOW DATABASES` tidak memuatnya lagi); skrip bantu sekali pakai sudah dihapus dari `storage/app/` |
+| Dokumen | HANDOFF §7 (aturan dump sebelum operasi destruktif) + §7.1 (perintah dump/pulihkan/verifikasi); `AGENTS.md` §11 |
+| Yang perlu user lakukan | Salin kedua berkas dump ke luar proyek (mis. Google Drive); keduanya tidak akan ikut `git push` |
+
+Catatan implementasi: skrip dump memakai `--result-file` (bukan redirect shell) dan `MYSQL_PWD` di environment proses, sehingga sandi tidak pernah muncul di baris perintah, layar, atau dokumen. Prosedur manual di §7.1 memakai `-p` interaktif untuk alasan yang sama.
+
+---
+
 ## 6. Keputusan yang masih menunggu user
 
 | Topik | Status | Dampak |
@@ -689,6 +762,7 @@ Verifikasi setelah merge: `php artisan test` **247 passed** (1385 assertions), `
 - **MySQL XAMPP sempat rusak.** 28 Okt 2026 tabel sistem `proxies_priv`/`db`/`event` korup dan server menolak start. Sudah diperbaiki dengan `aria_chk` + membuat ulang `proxies_priv`. Backup ada di `C:\xampp\mysql\_perbaikan_20261028` (boleh dihapus setelah yakin).
 - **MySQL kadang mati sendiri.** Selalu cek `Test-NetConnection 127.0.0.1 -Port 3306` sebelum menyimpulkan ada bug kode. Kalau mati, nyalakan lewat XAMPP Control Panel atau `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone`.
 - **Jangan `migrate:fresh` di `kedai_varya`.** Database itu berisi data uji user. Test memakai `kedai_varya_test`.
+- **Dump dulu sebelum operasi destruktif** (`migrate:fresh`, `migrate:refresh`, `db:wipe`, `db:seed` yang menimpa data, atau `php artisan test` yang menghapus isi `kedai_varya_test`). Perintah dump dan pulihkan ada di §7.1. `storage/app/` di-ignore git, jadi dump **tidak** ikut commit — salin ke luar proyek setelah dibuat.
 - **Kredensial Midtrans:** `.env` sudah berisi placeholder `MIDTRANS_*` kosong. Isi dengan kredensial sandbox dari akun Midtrans. Jangan menaruh nilainya di `.env.example`, dokumentasi, JS, atau commit. Tanpa `MIDTRANS_SERVER_KEY`/`MIDTRANS_CLIENT_KEY`, checkout dan bayar lagi menjawab `503`; tanpa `MIDTRANS_SERVER_KEY`, webhook menjawab `500`.
 - **Tunnel:** gunakan **ngrok** (`ngrok http 127.0.0.1:8000`, bukan `8000` saja — IPv6 `localhost` menyebabkan `502`). URL gratis berubah setiap restart; perbarui Notification URL di dashboard Midtrans. Panduan lengkap: `docs/MIDTRANS-SETUP.md`.
 - **ngrok 30 Okt 2026:** paket winget masih 3.3.1 dan ditolak (`ERR_NGROK_121`, minimal 3.28.0). Sudah di-`ngrok update` ke **3.39.13**. Defender memblokir binary baru sebagai `Trojan:Win32/Kepavll!rfn` (false positive); sudah ditambahkan exclusion path paket + process `ngrok.exe` + allow ThreatID `2147939874`. Bila ngrok diblokir lagi setelah update, ulangi langkah di `docs/MIDTRANS-SETUP.md` §4.2.
@@ -697,6 +771,33 @@ Verifikasi setelah merge: `php artisan test` **247 passed** (1385 assertions), `
 - **Windows/PowerShell:** `npm.ps1` diblokir Execution Policy — pakai `npm.cmd`. `git add -A` tidak aman di mesin ini; daftarkan file satu per satu.
 - **`public/build` masuk `.gitignore`.** Setelah mengubah JS/CSS, jalankan `npm.cmd run build`; jangan commit hasil build.
 - **Jangan commit/push.** User yang melakukan commit dan push. Agent berhenti setelah melaporkan dan memberi perintah commit.
+
+### 7.1 Backup dan pulihkan database (prosedur P1, 2 Des 2026)
+
+Selalu lakukan ini **sebelum** `migrate:fresh`/`db:wipe`, sebelum `db:seed` di `kedai_varya`, dan sebelum mengeksperimen dengan data. Simpan hasilnya di `storage/app/` (sudah di-ignore git) lalu salin ke luar proyek; tanpa dump, data hilang permanen — itulah yang terjadi pada 1 Des 2026.
+
+```bash
+# 1. Dump (sandi ditanyakan interaktif, tidak tersimpan di berkas)
+"/c/xampp/mysql/bin/mysqldump.exe" -h 127.0.0.1 -u <user> -p \
+  --single-transaction --quick --no-tablespaces --default-character-set=utf8mb4 \
+  --result-file=storage/app/kedai_varya-$(date +%Y%m%d-%H%M).sql kedai_varya
+
+# ulangi untuk database test bila perlu
+"/c/xampp/mysql/bin/mysqldump.exe" -h 127.0.0.1 -u <user> -p \
+  --single-transaction --quick --no-tablespaces --default-character-set=utf8mb4 \
+  --result-file=storage/app/kedai_varya_test-$(date +%Y%m%d-%H%M).sql kedai_varya_test
+
+# 2. Pulihkan (dump dibuat tanpa CREATE DATABASE, jadi buat DB kosong dulu bila perlu)
+"/c/xampp/mysql/bin/mysql.exe" -h 127.0.0.1 -u <user> -p -e "CREATE DATABASE IF NOT EXISTS kedai_varya CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+"/c/xampp/mysql/bin/mysql.exe" -h 127.0.0.1 -u <user> -p kedai_varya < storage/app/kedai_varya-YYYYmmdd-HHMM.sql
+
+# 3. Verifikasi angka penting setelah pulih
+php artisan tinker --execute="echo json_encode(['menus'=>App\\Models\\Menu::withTrashed()->count(),'promos'=>App\\Models\\Promo::count(),'orders'=>App\\Models\\Order::count()]);"
+```
+
+Tanggal di nama berkas memakai waktu lokal mesin, bukan `Asia/Jakarta`. `-u <user>` diganti user MySQL di `.env`; jangan menulis sandi di baris perintah atau di dokumen.
+
+**Hasil P1:** `storage/app/kedai_varya-20261202-091121.sql` (28 KB) dan `storage/app/kedai_varya_test-20261202-091121.sql` (23 KB). Diuji pulihkan ke `kedai_varya_restore`: `menus=12`, `categories=3`, `promos=3` (ketiganya `images/promos/...`), `store_settings=1` dengan `foto_tentang='images/toko/unggahan-iqMXjn7n4CK62ea73GEplpBy.webp'`, `store_hours=7`, `users=2`, `orders=0` — identik dengan `kedai_varya`. Database uji lalu dihapus (`SHOW DATABASES` bersih).
 
 ---
 
@@ -746,6 +847,18 @@ setelah kamu membaca revisi saya, saya ingin kamu membuat rencana pengerjaan yan
 
 Prompt saya 3:
 sebelum lanjut ke slice berikutnya saya akan jelaskan dengan lebih rinci dan jelas, jadi yang saya inginkan adalah "Paling Banyak Terjual" dibuat agar menjadi card ke empat disamping "Daftar menu aktif", di card ke empat untuk "Paling Banyak Terjual" isinya ada tulisan menu apa yang paling banyak terjual dan terjual berapa kali tanpa gambar, jadi untuk animasi slidenya hanya ada nama menu yang paling banyak terjual dan juga menu tersebut terjual berapa banyak, untuk datanya saya ingin agar datanya mengikuti data "Paling Banyak Terjual" saat ini, jadinya animasi yang ada hanya ada pergantian nama menu dan berapa kali terjual saja, untuk waktunya saya ingin agar tulisan tersebut otomatis pindah slide setiap 2 detik, lalu grafiknya saya ingin dibuat full mengisi tempat "Paling Banyak Terjual" karena bagian "Paling Banyak Terjual" sudah dijadikan card ke empat.
+
+Prompt saya 4:
+jadi website saya ini sudah dilakukan deployment namun setelah saya cek lagi ada detail kecil yang perlu dibetulkan, jadi ini adalah hal yang perlu dibetulkan:
+1. tahun "SEJAK. 2024" pada beranda, tentang kami, dan footer diganti dengan tahun 2026 (sesuai dengan tahun buka kedai ini)
+2. kapsul hijau jam buka pada banner pelanggan dibuat agar otomatis sesuai dengan jam buka yang sudah diatur di informasi toko halaman admin
+3. daftar menu belum sesuai dengan nama pada daftar menu yang sudah dikasih
+4. input pada kata sandi agar ada tombol mata agar dapat melihat sandi yang diketik
+5. membetulkan sandi (kalau bisa), password pada website saya setelah dilakukan deployment jadi berubah tidak sesuai dengan website yang sudah saya buat
+6. button "ingat saya" pada halaman login sepertinya belum berfungsi apapun(harus diperbaiki)
+
+Prompt saya 5:
+setelah saya perhatikan lagi sepertinya pada bagian menu saya ingin agar disamakan dengan menu yang ada
 
 ---
 
