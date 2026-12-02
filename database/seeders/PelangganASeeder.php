@@ -80,7 +80,7 @@ class PelangganASeeder extends Seeder
             [
                 'judul' => 'Ngopi Sore Varya',
                 'deskripsi' => 'Nikmati potongan harga untuk semua kopi susu setiap hari pukul 15.00-18.00.',
-                'gambar' => 'images/promos/unggahan-promo-bCtwFxGN2CKKHCLvqqcuNcyg.jpeg',
+                'gambar' => 'images/promos/unggahan-promo-4O0NMxUNwcdpazF0bCP7g8ya.png',
                 'urutan' => 1,
                 'aktif' => true,
                 'mulai' => $hariIni->copy()->subMonths(2)->toDateString(),
@@ -98,7 +98,7 @@ class PelangganASeeder extends Seeder
             [
                 'judul' => 'Matcha Season',
                 'deskripsi' => 'Varian matcha creamy dengan harga spesial selama musim hujan.',
-                'gambar' => 'images/promos/unggahan-promo-yyrl4f8kitt5RUSDWHpB2VAt.png',
+                'gambar' => 'images/promos/unggahan-promo-VsrNg0cQKJpkWvBIfSZQAsU0.jpeg',
                 'urutan' => 3,
                 'aktif' => true,
                 'mulai' => $hariIni->copy()->subMonths(1)->toDateString(),
