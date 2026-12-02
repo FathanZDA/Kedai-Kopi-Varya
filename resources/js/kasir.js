@@ -520,7 +520,7 @@ function initBuatPesanan() {
         const noteButton = item.note
             ? `<button type="button" data-cart-note class="mt-2 flex w-full items-start gap-1.5 rounded border border-dashed border-line-strong bg-white px-2 py-1.5 text-left font-serif text-[13px] leading-snug text-ink-soft transition-colors hover:border-ink">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4Z"/><path d="M8 9h8M8 13h5"/></svg>
-                    <span>${escapeHtml(item.note)}</span>
+                    <span class="min-w-0 [overflow-wrap:anywhere]">${escapeHtml(item.note)}</span>
                </button>`
             : `<button type="button" data-cart-note class="mt-2 flex w-full items-center gap-1.5 rounded border border-dashed border-line-strong bg-white px-2 py-1.5 text-left font-serif text-[13px] text-muted transition-colors hover:border-ink hover:text-ink">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4Z"/><path d="M8 9h8M8 13h5"/></svg>
@@ -1237,7 +1237,7 @@ function initPesananMasuk() {
             <span class="tag grid h-7 min-w-7 place-items-center rounded border-2 border-ink bg-varya-dark px-1 text-[12px] font-bold text-white">${item.qty}×</span>
             <div class="min-w-0 flex-1">
                 <p class="font-display text-[12px] leading-tight font-extrabold">${escapeHtml(item.name)}</p>
-                ${item.note ? `<span class="tag mt-1 inline-block rounded border border-line-strong bg-[#f0eee3] px-1.5 py-0.5 text-[12px] leading-relaxed text-ink-soft">${escapeHtml(item.note)}</span>` : ''}
+                ${item.note ? `<p class="tag mt-1 max-w-full rounded border border-line-strong bg-[#f0eee3] px-1.5 py-0.5 text-[12px] leading-relaxed text-ink [overflow-wrap:anywhere]"><span class="font-bold text-muted">Catatan :</span> <span class="font-semibold">${escapeHtml(item.note)}</span></p>` : ''}
             </div>
             <p class="shrink-0 font-display text-[12px] font-bold">${rupiah(item.subtotal ?? item.price * item.qty)}</p>
         </div>`;

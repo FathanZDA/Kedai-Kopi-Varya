@@ -19,7 +19,7 @@
         {{-- Toolbar --}}
         <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div data-menu-tabs
-                 class="flex flex-wrap items-center gap-1 rounded-full border-2 border-ink bg-kasir-panel p-1.5 shadow-[2px_2px_0_0_#1b1c1d]"
+                 class="flex w-full flex-wrap items-center gap-1.5 rounded-2xl border-2 border-ink bg-kasir-panel p-2 shadow-[2px_2px_0_0_#1b1c1d] sm:rounded-full xl:w-auto"
                  role="tablist"
                  aria-label="Filter ketersediaan menu">
                 @php
@@ -35,7 +35,7 @@
                             data-menu-tab="{{ $tab['key'] }}"
                             role="tab"
                             @class([
-                                'tag flex items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-bold transition-colors sm:px-4',
+                                'tag flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-bold transition-colors sm:px-4',
                                 'bg-varya-dark text-white' => $loop->first,
                                 'text-ink-soft hover:bg-varya-light/50' => ! $loop->first,
                             ])

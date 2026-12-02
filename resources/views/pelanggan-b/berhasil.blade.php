@@ -222,7 +222,7 @@
                                     </svg>
                                     Catatan Khusus untuk Barista
                                 </p>
-                                <p class="mt-1.5 font-serif text-[12px] leading-relaxed text-ink-soft">{{ $order->catatan }}</p>
+                                <p class="mt-1.5 font-serif text-[12px] leading-relaxed font-semibold whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{{ $order->catatan }}</p>
                             </div>
                         @endif
                     </div>
