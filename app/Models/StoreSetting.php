@@ -36,6 +36,28 @@ class StoreSetting extends Model
         return static::first() ?? new static;
     }
 
+    /**
+     * Jam hari ini untuk chip hero: "08.00 - 23.00", "Tutup" bila libur,
+     * atau null bila tabel store_hours belum punya baris sama sekali.
+     */
+    public function getHoursTodayAttribute(): ?string
+    {
+        $hours = StoreHour::query()->get();
+
+        if ($hours->isEmpty()) {
+            return null;
+        }
+
+        $today = $hours->firstWhere('hari', (int) now('Asia/Jakarta')->format('w'));
+
+        if (! $today || $today->tutup || ! $today->jam_buka || ! $today->jam_tutup) {
+            return 'Tutup';
+        }
+
+        return str_replace(':', '.', substr((string) $today->jam_buka, 0, 5))
+            .' - '.str_replace(':', '.', substr((string) $today->jam_tutup, 0, 5));
+    }
+
     /** "08.00 - 23.00" — dibaca dari tabel store_hours. */
     public function getHoursSummaryAttribute(): string
     {

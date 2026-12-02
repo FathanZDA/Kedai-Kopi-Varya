@@ -1,9 +1,18 @@
 @props([
     'promos' => [],
+    'store' => null,
 ])
 
 @php
     $slides = $promos->isEmpty() ? collect() : $promos->values();
+
+    // Chip jam buka mengikuti store_hours hari ini; fallback ke jam lama bila data kosong.
+    $jamHariIni = $store?->hours_today;
+    $chipJam = match (true) {
+        $jamHariIni === null => 'Buka // 08.00 - 23.00 WIB',
+        $jamHariIni === 'Tutup' => 'Tutup // Hari Ini',
+        default => 'Buka // '.$jamHariIni.' WIB',
+    };
 @endphp
 
 @if ($slides->isNotEmpty())
@@ -38,7 +47,7 @@
                                 <div class="flex flex-wrap items-center justify-center">
                                     <p class="tag flex items-center gap-2 rounded-full bg-varya-dark px-5 py-2 text-[11px] text-white shadow-[3px_3px_0_0_#1b1c1d]">
                                         <span class="inline-block h-2 w-2 rounded-full bg-varya-light"></span>
-                                        Buka <span class="text-white/80">//</span> 08.00 - 23.00 WIB
+                                        {{ $chipJam }}
                                     </p>
 
                                     <span class="tag ml-3 -rotate-[5deg] translate-y-1 rounded-[6px] bg-gradient-to-b from-[#c25c2c] to-rust px-3 py-1.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-[2px_2px_0_0_#1b1c1d]">
