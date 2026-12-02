@@ -14,10 +14,13 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed data awal aplikasi.
+     *
+     * Memakai firstOrCreate agar seed ulang tidak menimpa sandi (atau nama/role)
+     * akun yang sudah ada. Sandi yang lupa direset lewat `php artisan varya:reset-sandi`.
      */
     public function run(): void
     {
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'adminvarya@gmail.com'],
             [
                 'name' => 'Admin Varya',
@@ -26,7 +29,7 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'kasirvarya@gmail.com'],
             [
                 'name' => 'Kasir Varya',
