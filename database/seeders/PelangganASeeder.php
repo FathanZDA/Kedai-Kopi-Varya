@@ -8,6 +8,7 @@ use App\Models\Promo;
 use App\Models\StoreHour;
 use App\Models\StoreSetting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 /**
  * Data kanonik untuk halaman publik (Pelanggan A), Pelanggan B, kasir, dan
@@ -71,6 +72,10 @@ class PelangganASeeder extends Seeder
             );
         }
 
+        // Tanggal promo relatif terhadap hari seed agar banner tetap aktif
+        // kapan pun database dibuat ulang (data ini bisa diubah admin).
+        $hariIni = Carbon::now('Asia/Jakarta');
+
         $promos = [
             [
                 'judul' => 'Ngopi Sore Varya',
@@ -78,8 +83,8 @@ class PelangganASeeder extends Seeder
                 'gambar' => 'images/promos/unggahan-promo-bCtwFxGN2CKKHCLvqqcuNcyg.jpeg',
                 'urutan' => 1,
                 'aktif' => true,
-                'mulai' => '2026-10-01',
-                'berakhir' => '2026-12-31',
+                'mulai' => $hariIni->copy()->subMonths(2)->toDateString(),
+                'berakhir' => $hariIni->copy()->addMonths(6)->toDateString(),
             ],
             [
                 'judul' => 'Paket Nongkrong',
@@ -87,8 +92,8 @@ class PelangganASeeder extends Seeder
                 'gambar' => 'images/promos/unggahan-promo-rjUCYy9fqVaII8EmUb8hWV4P.jpg',
                 'urutan' => 2,
                 'aktif' => true,
-                'mulai' => '2026-10-05',
-                'berakhir' => '2026-11-30',
+                'mulai' => $hariIni->copy()->subWeeks(3)->toDateString(),
+                'berakhir' => $hariIni->copy()->addMonths(4)->toDateString(),
             ],
             [
                 'judul' => 'Matcha Season',
@@ -96,7 +101,7 @@ class PelangganASeeder extends Seeder
                 'gambar' => 'images/promos/unggahan-promo-yyrl4f8kitt5RUSDWHpB2VAt.png',
                 'urutan' => 3,
                 'aktif' => true,
-                'mulai' => '2026-10-10',
+                'mulai' => $hariIni->copy()->subMonths(1)->toDateString(),
                 'berakhir' => null,
             ],
         ];
