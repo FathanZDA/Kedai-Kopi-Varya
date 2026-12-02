@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -30,7 +31,34 @@ class AuthTest extends TestCase
             ->assertSee('Selamat datang')
             ->assertSee('Email')
             ->assertSee('Kata sandi')
-            ->assertSee('Masuk ke akun');
+            ->assertSee('Masuk ke akun')
+            ->assertSee('data-password-toggle', escape: false)
+            ->assertSee('tetap masuk sekitar 400 hari di perangkat ini.');
+    }
+
+    public function test_login_dengan_ingat_saya_memasang_cookie_pengingat(): void
+    {
+        $admin = $this->buatPengguna(UserRole::Admin);
+
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'rahasia123',
+            'remember' => '1',
+        ])
+            ->assertRedirect('/admin/dashboard')
+            ->assertCookie(Auth::guard('web')->getRecallerName());
+    }
+
+    public function test_login_tanpa_ingat_saya_tidak_memasang_cookie_pengingat(): void
+    {
+        $admin = $this->buatPengguna(UserRole::Admin);
+
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'rahasia123',
+        ])
+            ->assertRedirect('/admin/dashboard')
+            ->assertCookieMissing(Auth::guard('web')->getRecallerName());
     }
 
     public function test_admin_diarahkan_ke_dashboard_setelah_login(): void

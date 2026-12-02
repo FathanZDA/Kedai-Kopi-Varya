@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..600&family=Playfair+Display:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/auth.js'])
 </head>
 <body class="auth-shell min-h-screen font-serif text-ink antialiased">
     <div class="relative flex min-h-screen flex-col overflow-hidden px-4 py-7 sm:px-6 sm:py-10">
@@ -211,9 +211,32 @@
                                        aria-describedby="{{ $passwordError ? 'password-error' : 'password-help' }}"
                                        @if ($passwordError) aria-invalid="true" @endif
                                        @class([
-                                           'auth-input pl-11',
+                                           'auth-input pr-12 pl-11',
                                            'auth-input-error' => (bool) $passwordError,
                                        ])>
+
+                                <button type="button"
+                                        data-password-toggle
+                                        data-target="password"
+                                        aria-controls="password"
+                                        aria-pressed="false"
+                                        aria-label="Tampilkan kata sandi"
+                                        class="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-[2px] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-varya-dark">
+                                    <svg data-icon-show width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true">
+                                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/>
+                                        <circle cx="12" cy="12" r="2.5"/>
+                                    </svg>
+                                    <svg data-icon-hide width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                         class="hidden" aria-hidden="true">
+                                        <path d="M3 3l18 18"/>
+                                        <path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6.5 0 10 6 10 6a17.6 17.6 0 0 1-3.2 3.7"/>
+                                        <path d="M6.7 6.9C3.9 8.8 2 12 2 12s3.5 6 10 6a10 10 0 0 0 4.3-1"/>
+                                        <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                                    </svg>
+                                </button>
                             </div>
 
                             @if ($passwordError)
@@ -227,10 +250,16 @@
                             @endif
                         </div>
 
-                        <label class="auth-checkbox cursor-pointer select-none">
-                            <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-                            Ingat saya
-                        </label>
+                        <div>
+                            <label class="auth-checkbox cursor-pointer select-none">
+                                <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
+                                Ingat saya
+                            </label>
+
+                            <p class="mt-2 font-serif text-[11px] leading-relaxed text-muted">
+                                Tanpa centang, sesi berakhir setelah 2 jam tidak aktif. Dengan centang, Anda tetap masuk sekitar 400 hari di perangkat ini.
+                            </p>
+                        </div>
 
                         <button type="submit" class="auth-submit group">
                             <span>Masuk ke akun</span>
