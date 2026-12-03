@@ -50,7 +50,7 @@ Semua temuan fungsional di atas sudah ditutup di slice S1–S7. Dokumen ini teta
 **Yang masih terbuka (bukan bug fungsional):**
 
 - Checklist QA manual akhir §5 `docs/PLAN-PERBAIKAN-TEST-FITUR.md` tetap disarankan sebagai smoke test sebelum deploy.
-- Ekspor laporan PDF/Excel masih Fase 2 (F-19).
+- Ekspor laporan PDF/`.xlsx` berformat masih Fase 2 (F-19); CSV bulanan sudah selesai (F-76).
 - Kredensial Midtrans produksi dan URL webhook publik masih operasional (O-16).
 - Keranjang server-side hanya relevan bila Pelanggan B kelak punya akun (F-69).
 
