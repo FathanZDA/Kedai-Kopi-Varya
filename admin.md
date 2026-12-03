@@ -118,7 +118,9 @@ Admin tidak memiliki fitur rekonsiliasi pembayaran, refund, atau manajemen akun 
 
 6. Admin membuka rincian transaksi untuk melihat item, uang diterima/kembalian, dan ID transaksi Midtrans.
 
-7. Hanya transaksi berstatus **lunas** yang dihitung sebagai pendapatan.
+7. Admin menekan tombol **Export CSV** untuk mengunduh laporan bulan yang sedang tampil sebagai `laporan-transaksi-YYYY-MM.csv`; isinya semua transaksi bulan itu (semua status pembayaran), dengan kolom yang sama seperti tabel dan ringkasan tetap dihitung dari transaksi **lunas** di halaman.
+
+8. Hanya transaksi berstatus **lunas** yang dihitung sebagai pendapatan.
 
 **D. Iklan & Promosi**
 

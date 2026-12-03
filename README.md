@@ -9,7 +9,7 @@ Website UMKM Kedai Kopi Varya: etalase publik, pemesanan mandiri lewat QR dengan
 | Publik (Pelanggan A) | Tanpa login | Beranda, menu, tentang, dan lokasi — semua dari database |
 | Pesan QR (Pelanggan B) | Tanpa login | Menu mode pesan, keranjang, checkout QRIS (popup Snap), halaman status pesanan dengan tiket antrean dan **Coba Bayar Lagi** |
 | Kasir | Login `kasir` | Buat Pesanan tunai (halaman awal), Pesanan Masuk dengan polling, detail pesanan, pembatalan QRIS, Cek Status, Kelola Menu (ketersediaan) |
-| Admin | Login `admin` | Dashboard, Kelola Menu (CRUD + foto), Laporan Transaksi (filter bulan + rincian), Iklan & Promosi (+ foto Tentang Kami), Informasi Toko (profil + jam 7 hari) |
+| Admin | Login `admin` | Dashboard, Kelola Menu (CRUD + foto), Laporan Transaksi (filter bulan + rincian + Export CSV), Iklan & Promosi (+ foto Tentang Kami), Informasi Toko (profil + jam 7 hari) |
 
 Aturan bisnis lengkap ada di `PRD.md`. Ringkasan status pengerjaan dan slice berikutnya ada di `docs/HANDOFF.md`.
 

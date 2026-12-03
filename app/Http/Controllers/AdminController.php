@@ -19,10 +19,12 @@ use App\Services\MenuCatalogService;
 use App\Services\PromoService;
 use App\Services\ReportService;
 use App\Services\StoreSettingsService;
+use App\Support\LaporanCsv;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Tampilan admin / owner (front-end).
@@ -191,6 +193,41 @@ class AdminController extends Controller
                 'months' => $bulanList,
                 'defaultMonth' => $bulan,
             ],
+        ]);
+    }
+
+    /**
+     * Mengunduh laporan transaksi satu bulan sebagai CSV.
+     *
+     * Data diambil dari `ReportService::transaksi()` — sumber yang sama
+     * dengan tabel halaman — sehingga isi berkas selalu cocok dengan
+     * laporan yang sedang dilihat. Query dijalankan sebelum streaming
+     * agar kegagalan database tampil sebagai error biasa, bukan berkas
+     * rusak.
+     */
+    public function exportReports(Request $request, ReportService $laporan, LaporanCsv $csv): StreamedResponse
+    {
+        $bulan = $laporan->bulanValid($request->query('bulan'));
+        $transaksi = $laporan->transaksi($bulan);
+        $namaBerkas = 'laporan-transaksi-'.$bulan.'.csv';
+
+        return response()->streamDownload(function () use ($csv, $transaksi): void {
+            $keluaran = fopen('php://output', 'w');
+
+            if ($keluaran === false) {
+                return;
+            }
+
+            $csv->tulisPembuka($keluaran);
+
+            foreach ($transaksi as $baris) {
+                $csv->tulisTransaksi($keluaran, $baris);
+            }
+
+            fclose($keluaran);
+        }, $namaBerkas, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Cache-Control' => 'no-store',
         ]);
     }
 

@@ -131,7 +131,7 @@ Saat ini kasir menginput data pemesanan melalui Firebase, sedangkan *spreadsheet
 * Nomor meja pada pesanan Pelanggan B.
 * Program loyalitas atau poin pelanggan.
 * Manajemen stok bahan baku dan multi-cabang.
-* Ekspor laporan PDF/Excel tidak termasuk kebutuhan MVP; tersedia sebagai fitur opsional pada Fase 2.
+* Ekspor laporan **CSV bulanan** sudah tersedia (AD-03g) dan dapat dibuka di Excel; ekspor PDF atau `.xlsx` berformat (multi-sheet, styling) tetap di luar MVP dan masuk Fase 2.
 * Notifikasi *real-time* berbasis *websocket*. Versi ini menggunakan *polling* singkat.
 
 #### 4.3 Peta Halaman Utama
@@ -369,7 +369,7 @@ Admin hanya memiliki **lima fitur utama** berikut.
 * **[AD-03d] Rincian transaksi:** Item pesanan, uang diterima dan kembalian (tunai), serta ID transaksi Midtrans (QRIS).
 * **[AD-03e] Dasar perhitungan:** Hanya transaksi berstatus **lunas** yang dihitung sebagai pendapatan. Pesanan menunggu, gagal, kedaluwarsa, atau dibatalkan tidak dihitung. Tabel tetap dapat menampilkan transaksi dengan status lain sebagai informasi, tetapi tidak masuk total pendapatan.
 * **[AD-03f] Keterhubungan dengan kasir:** Transaksi tunai yang dibuat kasir dan pesanan QRIS yang lunas muncul otomatis di laporan. Pesanan QRIS yang belum lunas dapat ditampilkan sebagai informasi terpisah, tetapi tidak dihitung sebagai pendapatan.
-* **[AD-03g] Ekspor:** Unduh laporan bulanan dalam format PDF/Excel. *(Prioritas: Could)*
+* **[AD-03g] Ekspor CSV:** Admin dapat mengunduh laporan **satu bulan** sebagai CSV yang kompatibel Excel lewat tombol **Export CSV** di halaman Laporan. Berkas mengikuti filter bulan aktif (`?bulan=YYYY-MM`) dan memuat **semua status pembayaran** dengan kolom Tanggal, Jam, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, dan Sumber; ringkasan pendapatan tetap hanya menghitung transaksi **lunas** di halaman. Ekspor tidak membuat nomor antrean, tidak mengubah data, dan hanya dapat diakses admin. Format PDF atau `.xlsx` berformat tetap opsional Fase 2. *(Prioritas: Could; sudah tersedia 3 Des 2026)*
 
 ##### [AD-04] Iklan & Promosi *(Prioritas: Must)*
 
@@ -406,7 +406,7 @@ Admin hanya memiliki **lima fitur utama** berikut.
 
 #### 7.7 Fitur Tambahan yang Disarankan
 
-* **[X-01] Ekspor laporan:** Unduh laporan bulanan dalam format PDF atau Excel. *(Prioritas: Could)*
+* **[X-01] Ekspor laporan:** Unduh laporan bulanan sebagai **CSV kompatibel Excel** (sudah tersedia, AD-03g). PDF dan `.xlsx` berformat tetap diusulkan. *(Prioritas: Could)*
 * **[X-02] Notifikasi real-time:** Pembaruan pesanan masuk tanpa *polling* (websocket/SSE). *(Prioritas: Could)*
 * **[X-03] Generate QR:** Admin membuat dan mengunduh QR yang mengarah ke mode Pelanggan B. *(Prioritas: Could)*
 * **[X-04] Kelola akun kasir:** Admin menambah atau menonaktifkan akun kasir. *(Prioritas: Could)*
@@ -947,7 +947,7 @@ Saat pembayaran lunas (`settlement` atau `capture` dengan `fraud_status=accept`)
 #### Fase 2 — Penyempurnaan (Should/Could)
 
 * Rekonsiliasi terjadwal (bila belum masuk MVP).
-* Ekspor laporan PDF/Excel.
+* Ekspor laporan PDF atau `.xlsx` berformat (CSV bulanan sudah tersedia di AD-03g).
 * Notifikasi *real-time* (websocket/SSE).
 * *Generate* QR untuk meja.
 * Kelola akun kasir.
@@ -1010,7 +1010,7 @@ Saat pembayaran lunas (`settlement` atau `capture` dengan `fraud_status=accept`)
 
 * Apakah batas waktu 15 menit sudah sesuai dengan kebiasaan pelanggan kedai?
 * Apakah nomor antrean cukup menggunakan format tiga angka (`001`), atau perlu prefix tertentu?
-* **Ekspor laporan:** ditunda ke Fase 2; MVP cukup menampilkan laporan di web.
+* **Ekspor laporan:** CSV bulanan sudah tersedia (AD-03g); PDF/`.xlsx` berformat ditunda ke Fase 2.
 * **Nomor meja:** tidak dipakai pada versi ini.
 * **Akun kasir/admin:** dibuat lewat seeder; UI manajemen akun ditunda.
 * **Pesanan tunai yang sudah disimpan:** tidak boleh diubah itemnya oleh admin; koreksi dilakukan di luar alur normal dan dicatat manual.

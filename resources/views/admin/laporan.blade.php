@@ -116,7 +116,7 @@
 
         {{-- Filter --}}
         <div class="admin-card mt-5 p-3 sm:p-4">
-            <div class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-[minmax(220px,1fr)_180px_180px_190px_auto]">
+            <div class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-[minmax(200px,1fr)_160px_160px_170px_auto_auto]">
                 <div class="flex items-center gap-2 rounded-md border-2 border-ink bg-white px-3 py-2 shadow-[2px_2px_0_0_#1b1c1d]">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2.6" stroke-linecap="round" class="shrink-0 text-ink" aria-hidden="true">
@@ -174,6 +174,16 @@
                     </svg>
                     Reset
                 </button>
+
+                <a href="{{ route('admin.reports.export', ['bulan' => $defaultMonth]) }}"
+                   class="admin-btn-primary !px-4"
+                   title="Unduh laporan {{ $summary['month_label'] }} sebagai CSV">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+                    </svg>
+                    Export CSV
+                </a>
             </div>
         </div>
 

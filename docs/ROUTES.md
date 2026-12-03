@@ -51,7 +51,8 @@ Route publik (Pelanggan A/B) tetap terbuka. Route kasir dan admin sudah dilindun
 | DELETE | `/admin/menu/{menu}` | `admin.menu.destroy` | `AdminController@destroyMenu` | `auth` + `role:admin`; soft delete |
 | PATCH | `/admin/menu/{menu}/availability` | `admin.menu.availability` | `AdminController@updateMenuAvailability` | `auth` + `role:admin`; JSON; hanya `tersedia` |
 | GET | `/admin/laporan` | `admin.reports` | `AdminController@reports` | `auth` + `role:admin`; filter `bulan`, data dari DB |
-| GET | `/admin/laporan/{order}` | `admin.reports.show` | `AdminController@showReportOrder` | `auth` + `role:admin`; JSON rincian transaksi |
+| GET | `/admin/laporan/export` | `admin.reports.export` | `AdminController@exportReports` | `auth` + `role:admin`; unduh CSV satu bulan; didaftarkan sebelum `{order}` |
+| GET | `/admin/laporan/{order}` | `admin.reports.show` | `AdminController@showReportOrder` | `auth` + `role:admin`; JSON rincian transaksi; `{order}` numerik |
 | GET | `/admin/promosi` | `admin.promos` | `AdminController@promos` | `auth` + `role:admin`; daftar + editor |
 | POST | `/admin/promosi` | `admin.promos.store` | `AdminController@storePromo` | `auth` + `role:admin`; multipart + gambar |
 | PUT/PATCH | `/admin/promosi/{promo}` | `admin.promos.update` | `AdminController@updatePromo` | `auth` + `role:admin`; multipart + gambar |
@@ -66,7 +67,7 @@ Belum ada:
 
 - Route `POST`/`PATCH`/`DELETE` untuk transaksi dan CRUD selain `POST /kasir/pesanan`, `PATCH /kasir/pesanan/{order}/status`, `POST /kasir/pesanan/{order}/cancel`, `POST /kasir/pesanan/{order}/check-status`, `PATCH /kasir/menu/{menu}/availability`, `POST /pesan/checkout`, `POST /pesanan/{kode_pesanan}/bayar-lagi`, `POST/PUT/PATCH/DELETE /admin/menu`, `PATCH /admin/menu/{menu}/availability`, `POST/PUT/PATCH/DELETE /admin/promosi` + `PATCH /admin/promosi/{promo}/status`, `PUT /admin/toko`, serta `POST`/`DELETE /admin/toko/foto-tentang`.
 - Rekonsiliasi berjalan sebagai command terjadwal `qris:reconcile` (bukan route HTTP), lihat §4.11.
-- Laporan: ekspor PDF/Excel (Fase 2) dan ringkasan lintas tahun selain daftar bulan pada filter.
+- Laporan: ekspor PDF/`.xlsx` berformat dan ringkasan lintas tahun selain daftar bulan pada filter (CSV bulanan sudah tersedia di §4.15).
 - Dashboard: filter `?periode=hari|minggu|bulan` (default `hari`); angka ringkasan dan grafik mengikuti periode aktif, sedangkan menu terlaris dan pesanan menunggu/diproses tetap seperti aturan F-66. Daftar transaksi terbaru tidak lagi dirender di dashboard.
 - Rate limiting untuk endpoint lain di luar login, polling kasir, pembatalan/Cek Status, checkout, dan status pesanan.
 
@@ -178,7 +179,8 @@ Semua route memakai middleware `auth` + `role:admin`.
 | DELETE | `/admin/menu/{menu}` | `admin.menu.destroy` | `AdminController@destroyMenu` | Soft delete |
 | PATCH | `/admin/menu/{menu}/availability` | `admin.menu.availability` | `AdminController@updateMenuAvailability` | JSON; hanya `tersedia` |
 | GET | `/admin/laporan` | `admin.reports` | `AdminController@reports` | Nama route lama dipertahankan |
-| GET | `/admin/laporan/{order}` | `admin.reports.show` | `AdminController@showReportOrder` | Detail transaksi |
+| GET | `/admin/laporan/export` | `admin.reports.export` | `AdminController@exportReports` | CSV satu bulan; harus sebelum `{order}` |
+| GET | `/admin/laporan/{order}` | `admin.reports.show` | `AdminController@showReportOrder` | Detail transaksi; `{order}` numerik |
 | GET | `/admin/promosi` | `admin.promos` | `AdminController@promos` | |
 | POST | `/admin/promosi` | `admin.promos.store` | `AdminController@storePromo` | Multipart; gambar opsional |
 | PUT/PATCH | `/admin/promosi/{promo}` | `admin.promos.update` | `AdminController@updatePromo` | Multipart; gambar opsional |
@@ -843,6 +845,27 @@ Aturan:
 - Pilihan bulan dibuat dari bulan terlama pada `orders` sampai bulan berjalan (maks. 36 bulan, terbaru lebih dulu) dan selalu memuat bulan berjalan serta bulan yang sedang dipilih.
 - Rentang bulan memakai `created_at` pada zona `Asia/Jakarta`; tabel diurutkan terbaru lebih dulu.
 - Nomor antrean ditampilkan tiga digit dan kosong (`—`) bila pesanan belum lunas.
+
+`GET /admin/laporan/export?bulan=YYYY-MM` (CSV, F-76):
+
+| Aspek | Aturan |
+|---|---|
+| Akses | `auth` + `role:admin`; tamu redirect `/login`, kasir `403` |
+| Query | `bulan` sama dengan halaman; kosong/tidak valid jatuh ke bulan berjalan `Asia/Jakarta` |
+| Data | `ReportService::transaksi($bulan)` — **semua** status pembayaran, urutan `created_at` terbaru lalu `id` terbaru |
+| Nama berkas | `laporan-transaksi-YYYY-MM.csv` lewat `Content-Disposition: attachment` |
+| Header | `text/csv; charset=UTF-8`, `Cache-Control: no-store`; tanpa `Content-Length` |
+| Encoding | UTF-8 BOM, pemisah `;`, kutip `"`, escape kosong (PHP 8.4+) |
+| Kolom | Tanggal, Jam, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, Sumber |
+| Tanggal & jam | Dua kolom: Tanggal `d/m/y` dan Jam `H:i` zona `Asia/Jakarta`; keduanya **dipaksa teks** `="..."` agar tidak terpotong atau menjadi `########` pada lebar kolom bawaan Excel. Tanpa label “WIB” |
+| Angka | Integer mentah (bisa `SUM`); kosong untuk `Diterima`/`Kembalian` bila tidak relevan |
+| Kode/antrean | Dipaksa teks `="007"` agar nol depan dan kode tidak berubah |
+| Keamanan | Sel teks berawalan `=`, `+`, `-`, `@`, tab, atau CR diberi prefix `'` |
+| Ringkasan | Tidak ditulis di CSV; ringkasan tetap di halaman dan hanya menghitung `lunas` |
+
+CSV tidak menyimpan lebar kolom. Pada lebar bawaan Excel (8,11 karakter), kolom **Kode** dan **Pelanggan** dapat tampak terpotong bila isinya panjang; pengguna dapat memilih semua kolom lalu **AutoFit Column Width** (klik ganda batas kolom). Format `.xlsx` berlebar kolom tetap ditunda.
+
+Berkas di-stream (`streamDownload`) setelah query selesai; tidak ada berkas sementara, job antrean, atau perubahan data. `export` didaftarkan sebelum `/admin/laporan/{order}` dan `{order}` memakai `->whereNumber('order')`.
 
 `GET /admin/laporan/{order}` (JSON, dipakai dialog rincian):
 

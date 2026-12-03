@@ -175,7 +175,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
         Route::get('/laporan', [AdminController::class, 'reports'])->name('reports');
 
-        Route::get('/laporan/{order}', [AdminController::class, 'showReportOrder'])->name('reports.show');
+        // Harus didaftarkan sebelum `/laporan/{order}` agar "export" tidak
+        // dianggap sebagai id order.
+        Route::get('/laporan/export', [AdminController::class, 'exportReports'])->name('reports.export');
+
+        Route::get('/laporan/{order}', [AdminController::class, 'showReportOrder'])
+            ->whereNumber('order')
+            ->name('reports.show');
 
         Route::get('/promosi', [AdminController::class, 'promos'])->name('promos');
 
