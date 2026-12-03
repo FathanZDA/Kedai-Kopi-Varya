@@ -2,7 +2,7 @@
 
 Dokumen ini adalah **ringkasan serah-terima antar sesi**. `AGENTS.md` tetap aturan kerja utama dan `PRD.md` tetap sumber kebenaran. File ini hanya menjawab tiga hal: *di mana kita sekarang*, *apa yang belum*, dan *apa langkah berikutnya*.
 
-**Terakhir diperbarui:** 3 Des 2026 — **ekspor laporan CSV bulanan selesai (E1–E4, §5.29): `GET /admin/laporan/export`, `App\Support\LaporanCsv`, tombol Export CSV di halaman Laporan, 11 test baru, dan dokumen tersinkron; baseline 269 passed (1457 assertions)**. Sebelumnya 2 Des 2026, **perbaikan pasca-deploy PD1–PD9 selesai di branch `perbaikan-pasca-deploy` (§5.28, belum di-commit), termasuk PD4: command reset sandi dan seeder yang tidak lagi menimpa sandi akun lama**; **slice P1–P5 selesai**: dump database + prosedur backup (§7.1, §5.26.5, commit `94af792`), `PelangganASeeder` memakai foto promo/Tentang Kami yang dilacak git (§5.26.6, `c9adca1`), tanggal promo dibuat relatif terhadap `now('Asia/Jakarta')` sehingga ketiga banner selalu aktif (§5.26.7, `d3149f2`), lalu 7 berkas gambar yatim dihapus setelah dipastikan duplikat/tidak dirujuk (§5.26.8, commit `e619408`). Setelah itu user mengganti foto *Ngopi Sore Varya* dan *Matcha Season* lewat halaman admin, sehingga `PromoService` menghapus berkas lama; seeder disamakan ke nama berkas baru dan diverifikasi lewat seed ulang database test (§5.26.9). Sebelumnya 1 Des 2026, rencana pemulihan data dan seeder pasca `migrate:fresh` (slice P1–P5) dicatat di §5.26. Sebelumnya 12 Nov 2026, rencana revisi dashboard/kasir/admin (R1–R7) disetujui user dan dicatat di §5.25; branch `perbaikan-s9-animasi-frontend` sudah digabung ke branch R7 (§5.25.8). R5, R4, R6, dan R3 sudah di-commit di branch `perbaikan-revisi-ui-r3-r6` (dua commit: kode + dokumen); **R1 grafik penjualan** sudah di-commit di branch `perbaikan-r1-grafik-penjualan` (dua commit: kode + dokumen); **R2 kartu terlaris selesai dan sudah di-commit** di branch `perbaikan-r2-kartu-terlaris` (dua commit: kode + dokumen) setelah direvisi sesuai Prompt 3 (kartu keempat tanpa gambar, slide 2 detik, grafik lebar penuh); **R1 direvisi menjadi grafik garis** dengan tinggi 300/360px dan sudah di-commit di branch `perbaikan-r1-grafik-garis` (`a01c0c6` kode, `b398806` dokumen). **R7 (regression + dokumen) selesai 12 Nov 2026**: 247 passed (1385 assertions), Pint bersih, build berhasil, QA grafik lolos; hasilnya ada di working tree branch yang sama dan **belum di-commit**. Sebelumnya: slice `perbaikan-ui-terlaris` (T1–T8) **sudah di-commit** di branch `perbaikan-pelanggan-dan-fitur-terlaris` (`34d5035`), di atas `main` yang memuat PR #1 `perbaikan-s8-regression-dokumen`. Slice ini mencakup: keterbacaan tipografi/kontras, banner promo (foto tetap terlihat, label “Wajib Coba! 🔥” berjarak di samping chip jam, judul tinta, indikator slide hijau), latar login tanpa garis diagonal, penanda **Terlaris** manual (`menus.terlaris`, F-75) beserta badge-nya, dan Tentang Kami dua panel **landscape** dengan bayangan keras kanan-bawah. S1–S8 tetap seperti sebelumnya; dashboard memakai periode default hari, minggu Senin-Minggu; navbar Pelanggan A mengikuti pola responsif Pelanggan B (`lg`); urutan promo memakai nomor unik dan form memakai `max(urutan) + 1`.
+**Terakhir diperbarui:** 3 Des 2026 — **ekspor laporan CSV bulanan selesai (E1–E4, §5.29): `GET /admin/laporan/export`, `App\Support\LaporanCsv`, tombol Export CSV di halaman Laporan, 12 test baru, dan dokumen tersinkron; baseline 270 passed (1459 assertions)**. **Status commit: E1–E4 sudah di-commit di `8744a6f`; perbaikan kolom Tanggal/Jam setelah QA Excel (§5.29.9) masih di working tree dan menunggu commit user. Sisa E5: QA manual di Google Sheets.** Verifikasi 3 Des 2026 (dijalankan ulang saat merapikan file ini): 270 passed (1459 assertions), Pint PASS 118 files, `npm.cmd run build` berhasil. Sebelumnya 2 Des 2026, **perbaikan pasca-deploy PD1–PD9 selesai di branch `perbaikan-pasca-deploy` (§5.28, sudah di-merge ke `main` lewat PR #2), termasuk PD4: command reset sandi dan seeder yang tidak lagi menimpa sandi akun lama**; **slice P1–P5 selesai**: dump database + prosedur backup (§7.1, §5.26.5, commit `94af792`), `PelangganASeeder` memakai foto promo/Tentang Kami yang dilacak git (§5.26.6, `c9adca1`), tanggal promo dibuat relatif terhadap `now('Asia/Jakarta')` sehingga ketiga banner selalu aktif (§5.26.7, `d3149f2`), lalu 7 berkas gambar yatim dihapus setelah dipastikan duplikat/tidak dirujuk (§5.26.8, commit `e619408`). Setelah itu user mengganti foto *Ngopi Sore Varya* dan *Matcha Season* lewat halaman admin, sehingga `PromoService` menghapus berkas lama; seeder disamakan ke nama berkas baru dan diverifikasi lewat seed ulang database test (§5.26.9). Sebelumnya 1 Des 2026, rencana pemulihan data dan seeder pasca `migrate:fresh` (slice P1–P5) dicatat di §5.26. Sebelumnya 12 Nov 2026, rencana revisi dashboard/kasir/admin (R1–R7) disetujui user dan dicatat di §5.25; branch `perbaikan-s9-animasi-frontend` sudah digabung ke branch R7 (§5.25.8). R5, R4, R6, dan R3 sudah di-commit di branch `perbaikan-revisi-ui-r3-r6` (dua commit: kode + dokumen); **R1 grafik penjualan** sudah di-commit di branch `perbaikan-r1-grafik-penjualan` (dua commit: kode + dokumen); **R2 kartu terlaris selesai dan sudah di-commit** di branch `perbaikan-r2-kartu-terlaris` (dua commit: kode + dokumen) setelah direvisi sesuai Prompt 3 (kartu keempat tanpa gambar, slide 2 detik, grafik lebar penuh); **R1 direvisi menjadi grafik garis** dengan tinggi 300/360px dan sudah di-commit di branch `perbaikan-r1-grafik-garis` (`a01c0c6` kode, `b398806` dokumen). **R7 (regression + dokumen) selesai 12 Nov 2026**: 247 passed (1385 assertions), Pint bersih, build berhasil, QA grafik lolos; hasilnya ada di working tree branch yang sama dan **belum di-commit**. Sebelumnya: slice `perbaikan-ui-terlaris` (T1–T8) **sudah di-commit** di branch `perbaikan-pelanggan-dan-fitur-terlaris` (`34d5035`), di atas `main` yang memuat PR #1 `perbaikan-s8-regression-dokumen`. Slice ini mencakup: keterbacaan tipografi/kontras, banner promo (foto tetap terlihat, label “Wajib Coba! 🔥” berjarak di samping chip jam, judul tinta, indikator slide hijau), latar login tanpa garis diagonal, penanda **Terlaris** manual (`menus.terlaris`, F-75) beserta badge-nya, dan Tentang Kami dua panel **landscape** dengan bayangan keras kanan-bawah. S1–S8 tetap seperti sebelumnya; dashboard memakai periode default hari, minggu Senin-Minggu; navbar Pelanggan A mengikuti pola responsif Pelanggan B (`lg`); urutan promo memakai nomor unik dan form memakai `max(urutan) + 1`.
 
 ---
 
@@ -10,8 +10,8 @@ Dokumen ini adalah **ringkasan serah-terima antar sesi**. `AGENTS.md` tetap atur
 
 | Item | Nilai |
 |---|---|
-| Branch aktif | `perbaikan-db-pasca-fresh`, tip `e619408` (P5). Memuat **P1** (`94af792`), **P2** (`c9adca1`), **P3 + P4** (`d3149f2`), **P5** (`e619408`), dan penyamaan foto seeder ke unggahan admin terbaru (§5.26.9). Tumpukan lama (`main` → R1 grafik garis `b398806`) sudah di-push ke `origin`. Untracked milik user: `design/menu/`, `design/perlu-perbaikan/`, `docs/DOKUMENTASI-FITUR.md`; berkas gambar yatim sudah dihapus di P5 (§5.26.8) |
-| Baseline test | `php artisan test` → **269 passed** (1457 assertions) pada 3 Des 2026 setelah E1–E4 ekspor CSV; sebelumnya 258 passed (1433 assertions) saat baseline fitur |
+| Branch aktif | `fitur-ekspor-laporan`, tip `8744a6f` (E1–E4 ekspor CSV), dipotong dari `main` tip `91d80e2` (merge PR #2 `perbaikan-pasca-deploy`). **Working tree belum bersih:** 7 berkas modified belum di-commit — perbaikan kolom Tanggal/Jam ekspor (`app/Services/ReportService.php`, `app/Support/LaporanCsv.php`, `tests/Feature/AdminReportExportTest.php`) + dokumen (`PRD.md`, `docs/DECISIONS.md`, `docs/ROUTES.md`, file ini). Untracked milik user: `design/menu/`, `design/perlu-perbaikan/`, `docs/DOKUMENTASI-FITUR.md` (dipakai pribadi, **tidak** ikut commit fitur ini) |
+| Baseline test | `php artisan test` → **270 passed** (1459 assertions) pada 3 Des 2026 setelah E1–E4 ekspor CSV dan perbaikan tanggal Excel; sebelumnya 258 passed (1433 assertions) saat baseline fitur |
 | Pint | `php vendor/bin/pint --test` → passed |
 | Build frontend | `npm.cmd run build` → berhasil |
 | Database aplikasi | `kedai_varya` (MySQL, berisi data uji user); migration kategori tiga baris (7 Nov 2026) dan `menus.terlaris` (10 Nov 2026) sudah dijalankan |
@@ -21,7 +21,7 @@ Tumpukan branch bersifat **linear**. Branch baru selalu dipotong dari ujung terb
 
 | Branch | Tip | Isi |
 |---|---|---|
-| `main` | `e6527c4` | Setup project |
+| `main` | `91d80e2` | Setup project, lalu PR #1 (`perbaikan-s8-regression-dokumen`) dan PR #2 (`perbaikan-pasca-deploy`: PD1–PD3, PD5–PD9) |
 | `pelanggan-a` | `a3ca7e2` | Halaman publik Pelanggan A |
 | `pelanggan-b` | `bfc4a00` | Front-end Pelanggan B |
 | `kasir` | `96d4228` | Front-end kasir |
@@ -54,6 +54,8 @@ Tumpukan branch bersifat **linear**. Branch baru selalu dipotong dari ujung terb
 | `perbaikan-r1-grafik-penjualan` | `c59c566` | R1: tabel Pesanan Masuk Terbaru diganti grafik penjualan |
 | `perbaikan-r2-kartu-terlaris` | `a646e37` | R2: kartu “Paling Banyak Terjual” jadi kartu keempat tanpa gambar, bergilir 2 detik, grafik lebar penuh |
 | `perbaikan-r1-grafik-garis` | `b398806` | Revisi R1: grafik batang diganti grafik garis SVG, area plot 300px/360px |
+| `perbaikan-db-pasca-fresh` | `e619408` | P1–P5: prosedur dump/pulihkan, seeder memakai foto yang dilacak git, tanggal promo relatif, pembersihan 7 gambar yatim (masuk `main` lewat PR #2) |
+| `fitur-ekspor-laporan` | `8744a6f` | E1–E4: ekspor CSV bulanan (F-76) — route `admin.reports.export`, `LaporanCsv`, tombol Export CSV, 12 test **(branch aktif)** |
 
 ---
 
@@ -767,7 +769,7 @@ promo aktif: 2
 
 ### 5.26.7 Hasil P3 dan P4 (2 Des 2026)
 
-Dikerjakan di branch `perbaikan-db-pasca-fresh` di atas `c9adca1`, **belum di-commit**. Hanya `database/seeders/PelangganASeeder.php` (P3) dan dokumen (P4) yang berubah; tidak ada perubahan perilaku aplikasi.
+Dikerjakan di branch `perbaikan-db-pasca-fresh` di atas `c9adca1`, **sudah di-commit sebagai `d3149f2`** (P3 + P4 dalam satu commit). Hanya `database/seeders/PelangganASeeder.php` (P3) dan dokumen (P4) yang berubah; tidak ada perubahan perilaku aplikasi.
 
 **P3 — tanggal promo relatif.** `use Illuminate\Support\Carbon;` ditambahkan, lalu `$hariIni = Carbon::now('Asia/Jakarta')` dipakai untuk ketiga promo:
 
@@ -824,11 +826,11 @@ Konsekuensi untuk commit: dua gambar baru wajib di-`git add` (masih untracked) *
 
 ## 5.27 Rencana perbaikan pasca-deploy (PD1–PD9)
 
-**Status:** diajukan 2 Des 2026, **belum dikerjakan**, menunggu persetujuan user. Sumber: §9 “Prompt saya 5” item 1–7. Tidak ada kode aplikasi yang diubah saat rencana ini disusun.
+**Status: selesai 2 Des 2026** — PD1–PD3 dan PD5–PD9 dikerjakan (§5.28), PD4 diselesaikan terpisah (§5.28.1), dan seluruhnya **sudah di-merge ke `main` lewat PR #2 (`91d80e2`)**. Sisa di bawah ini adalah catatan rencana, bukan pekerjaan terbuka. Sumber: §9 “Prompt saya 5” item 1–7.
 
 ### 5.27.1 Rencana branch
 
-Keadaan sekarang: branch aktif **`perbaikan-db-pasca-fresh`** (tip `30a791a`) sudah memuat seluruh pekerjaan sebelumnya (S8, T1–T8, R1–R7, S9) **dan** P1–P5. `main` masih tertinggal dan **tidak** memuat rangkaian perbaikan itu, jadi jangan memotong branch baru dari `main`.
+Keadaan saat rencana disusun (2 Des 2026, sebelum PD dikerjakan): branch aktif **`perbaikan-db-pasca-fresh`** (tip `30a791a`) sudah memuat seluruh pekerjaan sebelumnya (S8, T1–T8, R1–R7, S9) **dan** P1–P5. `main` masih tertinggal dan **tidak** memuat rangkaian perbaikan itu, jadi jangan memotong branch baru dari `main`.
 
 Rekomendasi (paling sederhana dan aman):
 
@@ -947,7 +949,7 @@ Catatan: agent hanya mengubah berkas dan menjalankan verifikasi; commit/push/mer
 
 ### 5.28 Hasil PD1–PD3 dan PD5–PD9 (2 Des 2026)
 
-Dikerjakan di branch **`perbaikan-pasca-deploy`** (sudah dibuat user dari tip `perbaikan-db-pasca-fresh`). Sesuai arahan user, opsi rekomendasi dipakai: **2a + 2i, 3a, 4a, 5a, 6a**. **PD4 tidak dikerjakan** karena user meminta penjelasan penyebabnya lebih dulu (§5.28.1). Semua perubahan ada di working tree dan **belum di-commit**; user yang commit/push.
+Dikerjakan di branch **`perbaikan-pasca-deploy`** (sudah dibuat user dari tip `perbaikan-db-pasca-fresh`). Sesuai arahan user, opsi rekomendasi dipakai: **2a + 2i, 3a, 4a, 5a, 6a**. **PD4 tidak dikerjakan** karena user meminta penjelasan penyebabnya lebih dulu (§5.28.1). Semua perubahan awalnya ada di working tree; user sudah meng-commit dan meng-merge-nya ke `main` lewat PR #2 (`91d80e2`).
 
 | Slice | Status | Perubahan |
 |---|---|---|
@@ -984,7 +986,7 @@ Test: `tests/Feature/ResetSandiCommandTest.php` (5 test) mencakup sandi baru bis
 
 ## 5.29 Rencana ekspor laporan transaksi CSV bulanan (E1–E5)
 
-**Status: selesai 3 Des 2026** — E1–E4 dikerjakan dan diverifikasi; E1+E2 digabung dalam satu perubahan sesuai **D1b**. E5 (QA manual Excel + build) menunggu pemeriksaan user sebelum commit. Rencana ini tidak mengubah aturan bisnis lain.
+**Status: selesai 3 Des 2026** — E1–E4 dikerjakan, diverifikasi, dan **sudah di-commit** di `8744a6f`; E1+E2 digabung dalam satu perubahan sesuai **D1b**. Setelah QA Excel, kolom Tanggal dipecah menjadi **Tanggal + Jam** (§5.29.9) dan perubahan itu **belum di-commit**. **E5 tinggal dua hal:** QA manual di Google Sheets dan commit oleh user — test, Pint, dan build sudah hijau. Rencana ini tidak mengubah aturan bisnis lain.
 
 **Latar:** user ingin laporan transaksi bisa diunduh sebagai berkas Excel. Database memakai MySQL XAMPP/phpMyAdmin, tetapi pembuatan berkas tidak berhubungan dengan MySQL: data dibaca lewat `App\Services\ReportService` (sumber yang sama dengan tabel Laporan), lalu ditulis sebagai CSV dan di-stream ke browser. Opsi `.xlsx`/PhpSpreadsheet dan ekspor mingguan sengaja tidak dipakai (lihat §5.29.5–5.29.6).
 
@@ -1000,8 +1002,8 @@ Test: `tests/Feature/ResetSandiCommandTest.php` (5 test) mencakup sandi baru bis
 | Nama berkas | `laporan-transaksi-YYYY-MM.csv` |
 | Urutan baris | `created_at` terbaru lebih dulu, lalu `id` terbaru — sama dengan tabel |
 | Cakupan status | **Semua** status pembayaran ikut; kolom Status membedakan. Ringkasan pendapatan tetap hanya `lunas` dan tetap di halaman, tidak dihitung ulang di CSV |
-| Kolom | Tanggal, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, Sumber |
-| Tanggal | `Y-m-d H:i` (bisa disortir/difilter di Excel). Label "WIB" tidak ditulis di sel |
+| Kolom | Tanggal, Jam, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, Sumber |
+| Tanggal & jam | Dua kolom pendek yang **dipaksa teks** (`="01/12/26"` dan `="10:00"`) seperti kode/antrean. Excel mem-parse tanggal-waktu `Y-m-d H:i` sebagai tanggal dan menampilkan `########`/terpotong pada lebar kolom bawaan (8,11), jadi tanggal `d/m/y` dan jam `H:i` dipisah agar masing-masing muat. Label "WIB" tidak ditulis di sel |
 | Angka | Integer mentah (`25000`), **bukan** `Rp 25.000`, agar bisa `SUM`/pivot |
 | Kode & nomor antrean | Dipaksa teks (`="007"`) agar nol depan dan kode acak tidak berubah format |
 | Keamanan sel | Nilai yang diawali `=`, `+`, `-`, `@`, tab, atau CR diberi prefix `'` (cegah formula injection) |
@@ -1031,10 +1033,10 @@ Test: `tests/Feature/ResetSandiCommandTest.php` (5 test) mencakup sandi baru bis
 | Urut | Slice | Pekerjaan | Acceptance | Verifikasi |
 |---|---|---|---|---|
 | 1 | **E1** kontrak & keputusan (dokumen) | Perbarui PRD **AD-03g** (dari "PDF/Excel" menjadi "CSV kompatibel Excel per bulan" + rincian kolom/akses); ubah **F-19** dan **O-17** di `docs/DECISIONS.md` dari "tunda Fase 2" menjadi keputusan 3 Des 2026; perluas **F-65** dan tambah **F-76** (CSV native: `;`, BOM, teks, tanpa dependency); tulis kontrak `GET /admin/laporan/export` di `docs/ROUTES.md` §4.15 | Tidak ada lagi dokumen yang menyatakan ekspor ditunda; kontrak route, parameter, kolom, dan hak akses tertulis; tidak ada kode aplikasi berubah | `grep -n "Fase 2\|ditunda" PRD.md docs/DECISIONS.md` untuk konteks ekspor sudah tidak berlaku; `git diff --stat` hanya dokumen |
-| 2 | **E2** endpoint & tombol (kode minimum) | `ReportService::baris()` menambah `tipe_pesanan_label` (sekarang hanya ada di `detail()`) dan `created_iso`; `app/Support/LaporanCsv.php` sebagai penulis header/baris + guard teks; `AdminController@exportReports`; route `admin.reports.export`; tombol **Export CSV** di `admin/laporan.blade.php` membawa `bulan` aktif | Admin klik tombol → terunduh `laporan-transaksi-YYYY-MM.csv` berisi header + seluruh transaksi bulan itu; bulan tanpa transaksi tetap menghasilkan header; query dijalankan sebelum streaming sehingga error DB tampil sebagai 500 normal | Buka `route('admin.reports.export', ['bulan' => ...])`; cek `Content-Type: text/csv` dan `Content-Disposition`; `php artisan test --filter=AdminReportExportTest` (test minimal) |
-| 3 | **E3** format & keamanan sel | Terapkan §5.29.1: `;`, BOM, escape `''`, tanggal ISO, angka integer, kode/antrean sebagai teks, prefix `'` untuk sel berbahaya, `Cache-Control: no-store` | Berkas dibuka Excel: 11 kolom rapi (tidak menumpuk di kolom A), huruf benar, `007` tetap `007`, kode tidak berubah format, Total bisa `SUM`, sel berbahaya tidak dieksekusi | Feature test isi berkas (delimiter/BOM/kolom) + buka manual di Excel |
+| 2 | **E2** endpoint & tombol (kode minimum) | `ReportService::baris()` menambah `tipe_pesanan_label` (sekarang hanya ada di `detail()`) serta `created_date`/`created_time`; `app/Support/LaporanCsv.php` sebagai penulis header/baris + guard teks; `AdminController@exportReports`; route `admin.reports.export`; tombol **Export CSV** di `admin/laporan.blade.php` membawa `bulan` aktif | Admin klik tombol → terunduh `laporan-transaksi-YYYY-MM.csv` berisi header + seluruh transaksi bulan itu; bulan tanpa transaksi tetap menghasilkan header; query dijalankan sebelum streaming sehingga error DB tampil sebagai 500 normal | Buka `route('admin.reports.export', ['bulan' => ...])`; cek `Content-Type: text/csv` dan `Content-Disposition`; `php artisan test --filter=AdminReportExportTest` (test minimal) |
+| 3 | **E3** format & keamanan sel | Terapkan §5.29.1: `;`, BOM, escape `''`, tanggal `d/m/y` + jam `H:i` dipaksa teks, angka integer, kode/antrean sebagai teks, prefix `'` untuk sel berbahaya, `Cache-Control: no-store` | Berkas dibuka Excel: 12 kolom rapi (tidak menumpuk di kolom A), huruf benar, `007` tetap `007`, kode tidak berubah format, tanggal dan jam tampil penuh (bukan `########`/terpotong), Total bisa `SUM`, sel berbahaya tidak dieksekusi | Feature test isi berkas (delimiter/BOM/kolom/tanggal) + buka manual di Excel |
 | 4 | **E4** test otomatis | `tests/Feature/AdminReportExportTest.php` (lihat daftar di §5.29.4), termasuk perbandingan jumlah baris dengan `ReportService::transaksi()` | Semua test baru lulus; jumlah baris CSV = jumlah transaksi bulan itu (tanpa bocor bulan lain, tanpa duplikasi); guest redirect `/login`; kasir `403`; bulan tidak valid jatuh ke bulan berjalan; order batal tetap muncul dengan statusnya | `php artisan test --filter=AdminReportExportTest`; `php artisan test`; `php vendor/bin/pint --test` |
-| 5 | **E5** QA manual, dokumen akhir, penutupan | Buka berkas di Excel desktop (dan Google Sheets bila ada); cocokkan total kolom dengan kartu ringkasan; periksa tombol di 360/390/768/1280 px; sinkronkan `admin.md` (Laporan Transaksi), `AGENTS.md` §2, `README.md` (daftar fitur), HANDOFF §1/§5.29/§10; jalankan seluruh verifikasi | Angka CSV cocok dengan halaman untuk bulan yang sama; tidak ada kolom bergeser; tombol tidak merusak tata letak mobile; dokumen menyebut fitur sudah ada; semua pemeriksaan hijau | `php artisan test`; `php vendor/bin/pint --test`; `npm.cmd run build` (terpisah dari test); QA visual dicatat hasilnya |
+| 5 | **E5** QA manual, dokumen akhir, penutupan — ⏳ *QA Excel desktop + sinkronisasi dokumen selesai; Google Sheets dan commit tersisa* | Buka berkas di Excel desktop (dan Google Sheets bila ada); cocokkan total kolom dengan kartu ringkasan; periksa tombol di 360/390/768/1280 px; sinkronkan `admin.md` (Laporan Transaksi), `AGENTS.md` §2, `README.md` (daftar fitur), HANDOFF §1/§5.29/§10; jalankan seluruh verifikasi | Angka CSV cocok dengan halaman untuk bulan yang sama; tidak ada kolom bergeser; tombol tidak merusak tata letak mobile; dokumen menyebut fitur sudah ada; semua pemeriksaan hijau | `php artisan test`; `php vendor/bin/pint --test`; `npm.cmd run build` (terpisah dari test); QA visual dicatat hasilnya |
 | 6 | **E6** opsional — periode minggu/rentang (**belum disetujui**) | Naikkan **seluruh halaman Laporan** (bukan hanya export) ke pemilih periode: Minggu Ini (Senin–Minggu), 7 Hari Terakhir, Rentang Tanggal; ringkasan ikut periode; export otomatis mengikuti | Tabel, ringkasan, dan berkas memakai periode yang sama; tidak ada tombol export dengan filter berbeda dari tabel | Menunggu keputusan user; jangan dikerjakan di E1–E5 |
 
 **Catatan urutan:** E1 dikerjakan lebih dulu karena `F-19`/`O-17` masih berstatus FINAL "tunda ke Fase 2". Sesuai AGENTS §5, implementasi tidak boleh mendahului perubahan keputusan. Bila user ingin lebih cepat, E1 dan E2 boleh digabung dalam satu commit — tetapi isi dokumen tetap sama.
@@ -1046,8 +1048,9 @@ Test: `tests/Feature/ResetSandiCommandTest.php` (5 test) mencakup sandi baru bis
 | `test_admin_mengunduh_csv_bulan_terpilih` | `200`, `Content-Type: text/csv`, nama berkas `laporan-transaksi-2026-12.csv` |
 | `test_jumlah_baris_csv_sama_dengan_laporan_bulan_itu` | Baris data = `count(transaksi('2026-12'))`; order November tidak ikut |
 | `test_baris_pertama_adalah_transaksi_terbaru` | Urutan sama dengan tabel (`created_at` desc, `id` desc) |
-| `test_csv_memakai_pemisah_titik_koma_dan_bom_utf8` | Awal berkas `\xEF\xBB\xBF`; header terpecah 11 kolom dengan `;` |
+| `test_csv_memakai_pemisah_titik_koma_dan_bom_utf8` | Awal berkas `\xEF\xBB\xBF`; header terpecah 12 kolom dengan `;` |
 | `test_nomor_antrean_dan_kode_tetap_teks` | `007` tidak menjadi `7`; kode acak tidak berubah format |
+| `test_tanggal_dan_jam_terisi_dan_dipaksa_teks` | Tanggal `d/m/y` dan jam `H:i` ada isinya, ditulis `="..."`, dan muat di kolom bawaan Excel |
 | `test_nilai_berbahaya_tidak_menjadi_formula` | Nama pelanggan `=1+1` tertulis `'=1+1` |
 | `test_bulan_tidak_valid_jatuh_ke_bulan_berjalan` | `?bulan=abc` tetap `200` dan memakai bulan berjalan |
 | `test_bulan_tanpa_transaksi_tetap_mengunduh_header` | Hanya baris header, tetap `200` |
@@ -1140,11 +1143,13 @@ Latar: `unggahan-promo-4O0NMxUNwcdpazF0bCP7g8ya.png`, `unggahan-promo-VsrNg0cQKJ
 ### 5.29.9 Hasil pelaksanaan (3 Des 2026)
 
 - **Branch & baseline:** branch `fitur-ekspor-laporan` dipotong dari `main` tip `91d80e2`. Baseline sebenarnya **258 passed (1433 assertions)**, bukan 253/1407 seperti catatan PD9. Empat gambar seeder yang terhapus dipulihkan (D2a); berkas untracked user dibiarkan (D3a).
-- **Kode:** `app/Support/LaporanCsv.php` (header + baris + guard teks/kode), `ReportService::baris()` menambah `created_iso` dan `tipe_pesanan_label`, `AdminController@exportReports`, route `GET /admin/laporan/export` (`admin.reports.export`, sebelum `{order}`, `{order}` memakai `whereNumber`), dan tombol **Export CSV** di `admin/laporan.blade.php` yang membawa `bulan` aktif.
-- **Test:** `tests/Feature/AdminReportExportTest.php` berisi 11 test (unduhan, jumlah baris vs `ReportService`, urutan, BOM/11 kolom, kode/antrean teks, formula injection, order batal, bulan tidak valid, bulan kosong, tombol membawa bulan aktif, tamu/kasir). Semua lulus dengan `php artisan test --filter=AdminReportExportTest`.
+- **Kode:** `app/Support/LaporanCsv.php` (header + baris + guard teks/kode), `ReportService::baris()` menambah `created_date`/`created_time` dan `tipe_pesanan_label`, `AdminController@exportReports`, route `GET /admin/laporan/export` (`admin.reports.export`, sebelum `{order}`, `{order}` memakai `whereNumber`), dan tombol **Export CSV** di `admin/laporan.blade.php` yang membawa `bulan` aktif.
+- **Test:** `tests/Feature/AdminReportExportTest.php` berisi 12 test (unduhan, jumlah baris vs `ReportService`, urutan, BOM/12 kolom, kode/antrean teks, **tanggal dan jam terisi serta dipaksa teks**, formula injection, order batal, bulan tidak valid, bulan kosong, tombol membawa bulan aktif, tamu/kasir). Semua lulus dengan `php artisan test --filter=AdminReportExportTest`.
 - **Dokumen:** PRD AD-03g/X-01/Fase 2/§15.2, DECISIONS F-19/F-65/F-76/O-17, ROUTES §2.1/§2.2/§4.15, `admin.md`, `AGENTS.md` §2, `README.md`, `docs/TEST-FITUR.md`, dan file ini.
-- **Belum dikerjakan:** QA manual membuka berkas di Excel/Google Sheets dan `npm.cmd run build` (Blade berubah) — jalankan sebelum commit. E6 (minggu/rentang) tetap ditunda (D4a).
-- **Verifikasi terakhir:** `php artisan test` → **269 passed (1457 assertions)**; `php vendor/bin/pint --test` → passed; `npm.cmd run build` → berhasil; `git diff --check` → bersih. QA manual membuka CSV di Excel/Google Sheets belum dilakukan dan disarankan sebelum commit.
+- **Perbaikan tanggal (3 Des 2026):** QA Excel menunjukkan kolom Tanggal tampil `########`, lalu setelah dipaksa teks masih terpotong karena satu sel `2026-12-03 11:50` (16 karakter) tidak muat di lebar kolom bawaan CSV (8,11). Solusi final: tanggal dan jam dipisah menjadi dua kolom pendek, `d/m/y` (`01/12/26`, 8 karakter) dan `H:i` (`10:00`, 5 karakter), keduanya dipaksa teks lewat `="..."` (method `teksPaksa()` yang juga dipakai Kode/Antrean). Diuji dengan Excel COM: `AutoFit` hanya butuh 7,78 untuk tanggal dan 4,78 untuk jam, jadi keduanya muat tanpa melebarkan kolom. Test regresi `test_tanggal_dan_jam_terisi_dan_dipaksa_teks` ditambahkan.
+- **Keterbatasan CSV (3 Des 2026):** CSV tidak menyimpan lebar kolom. Pada lebar bawaan Excel (8,11) kolom Kode (butuh 8,78) dan Pelanggan (butuh 16,11 untuk nama panjang) dapat tampak terpotong. Pengguna dapat memilih semua kolom lalu **AutoFit Column Width**/klik ganda batas kolom. Opsi `.xlsx` berlebar kolom ditunda atas keputusan user (tetap CSV).
+- **Belum dikerjakan:** QA manual membuka berkas di **Google Sheets** (Excel desktop sudah dicek untuk kolom Tanggal/Jam) dan **commit oleh user**; `npm.cmd run build` **sudah** dijalankan dan berhasil, jadi bukan lagi item terbuka. E6 (minggu/rentang) tetap ditunda (D4a).
+- **Verifikasi terakhir (dijalankan ulang 3 Des 2026 saat merapikan file ini):** `php artisan test` → **270 passed (1459 assertions)**; `php vendor/bin/pint --test` → PASS 118 files; `npm.cmd run build` → berhasil; `git diff --check` → bersih. Kolom Tanggal dan Jam sudah diverifikasi terbaca di Excel desktop.
 
 ---
 
@@ -1214,7 +1219,7 @@ Tanggal di nama berkas memakai waktu lokal mesin, bukan `Asia/Jakarta`. `-u <use
 ## 8. Aturan singkat untuk sesi baru
 
 1. Baca `AGENTS.md`, `PRD.md`, `docs/DECISIONS.md`, `docs/ROUTES.md`, `docs/DATABASE.md`.
-2. Verifikasi baseline: `git log -1` dan `php artisan test` harus hijau sebelum menulis kode (saat file ini ditulis 240 passed).
+2. Verifikasi baseline: `git log -1` dan `php artisan test` harus hijau sebelum menulis kode (saat file ini ditulis 3 Des 2026: 270 passed / 1459 assertions).
 3. Potong branch baru dari ujung terbaru (`main`), bukan dari branch lama.
 4. Kerjakan satu slice kecil; jangan mengerjakan seluruh backend sekaligus.
 5. Tanpa dependency baru tanpa persetujuan user. Tanpa `localStorage` untuk data nyata selain keranjang tamu Pelanggan B (F-69). Tanpa simulasi pembayaran.
@@ -1229,11 +1234,11 @@ Lanjutkan proyek Kedai Kopi Varya. Mulai dengan membaca docs/HANDOFF.md,
 lalu AGENTS.md, PRD.md, docs/DECISIONS.md, docs/ROUTES.md, docs/DATABASE.md.
 
 Verifikasi baseline dulu: git log -1 dan php artisan test (harus hijau;
-saat file ini ditulis 240 passed).
+saat file ini ditulis 270 passed / 1459 assertions).
 Kalau MySQL mati, nyalakan XAMPP dulu sebelum menyimpulkan ada bug kode.
 
-Kerjakan slice berikutnya yang tertulis di docs/HANDOFF.md §5.23, dipotong
-dari branch terbaru. Ikuti pola yang sudah ada: FormRequest, Service,
+Kerjakan slice berikutnya yang tertulis di docs/HANDOFF.md (§5.x terbaru),
+dipotong dari branch terbaru. Ikuti pola yang sudah ada: FormRequest, Service,
 API Resource, DB::transaction + lockForUpdate, enum, named route.
 
 Jangan menambah dependency apa pun. Kredensial Midtrans hanya dari .env.
@@ -1322,7 +1327,10 @@ selanjutnya yang perlu kamu lakukan sekarang adalah membuat rencana pengerjaan y
 | 12 Nov 2026 | `perbaikan-r1-grafik-garis` | `b398806` | Revisi R1: grafik batang diganti grafik garis SVG dengan area plot 300px/360px |
 | 2 Des 2026 | `perbaikan-db-pasca-fresh` | `94af792` | P1: prosedur dump/pulihkan database sebelum operasi destruktif (HANDOFF §7.1, `AGENTS.md` §11) |
 | 2 Des 2026 | `perbaikan-db-pasca-fresh` | `c9adca1` | P2: seeder memakai foto promo + foto Tentang Kami yang dilacak git |
-| 3 Des 2026 | `fitur-ekspor-laporan` | belum di-commit | E1–E4: ekspor laporan CSV bulanan (F-76) + tombol Export CSV + 11 test + dokumen |
+| 2 Des 2026 | `perbaikan-db-pasca-fresh` | `d3149f2` | P3 + P4: tanggal promo relatif terhadap `now('Asia/Jakarta')` + regresi/dokumen |
+| 2 Des 2026 | `perbaikan-db-pasca-fresh` | `e619408` | P5: hapus 7 berkas gambar yatim setelah dipastikan duplikat/tidak dirujuk |
+| 3 Des 2026 | `fitur-ekspor-laporan` | `8744a6f` | E1–E4: ekspor laporan CSV bulanan (F-76) + tombol Export CSV + 12 test + dokumen |
+| 3 Des 2026 | `fitur-ekspor-laporan` | belum di-commit | Perbaikan kolom Tanggal/Jam ekspor (Tanggal `d/m/y` + Jam `H:i`, dipaksa teks) + test regresi + sinkronisasi PRD/DECISIONS/ROUTES/file ini |
 
 ---
 
