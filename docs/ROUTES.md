@@ -856,12 +856,14 @@ Aturan:
 | Nama berkas | `laporan-transaksi-YYYY-MM.csv` lewat `Content-Disposition: attachment` |
 | Header | `text/csv; charset=UTF-8`, `Cache-Control: no-store`; tanpa `Content-Length` |
 | Encoding | UTF-8 BOM, pemisah `;`, kutip `"`, escape kosong (PHP 8.4+) |
-| Kolom | Tanggal, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, Sumber |
-| Tanggal | `Y-m-d H:i` zona `Asia/Jakarta`; tanpa label “WIB” |
+| Kolom | Tanggal, Jam, Kode, Antrean, Pelanggan, Tipe, Metode, Status, Total, Diterima, Kembalian, Sumber |
+| Tanggal & jam | Dua kolom: Tanggal `d/m/y` dan Jam `H:i` zona `Asia/Jakarta`; keduanya **dipaksa teks** `="..."` agar tidak terpotong atau menjadi `########` pada lebar kolom bawaan Excel. Tanpa label “WIB” |
 | Angka | Integer mentah (bisa `SUM`); kosong untuk `Diterima`/`Kembalian` bila tidak relevan |
 | Kode/antrean | Dipaksa teks `="007"` agar nol depan dan kode tidak berubah |
 | Keamanan | Sel teks berawalan `=`, `+`, `-`, `@`, tab, atau CR diberi prefix `'` |
 | Ringkasan | Tidak ditulis di CSV; ringkasan tetap di halaman dan hanya menghitung `lunas` |
+
+CSV tidak menyimpan lebar kolom. Pada lebar bawaan Excel (8,11 karakter), kolom **Kode** dan **Pelanggan** dapat tampak terpotong bila isinya panjang; pengguna dapat memilih semua kolom lalu **AutoFit Column Width** (klik ganda batas kolom). Format `.xlsx` berlebar kolom tetap ditunda.
 
 Berkas di-stream (`streamDownload`) setelah query selesai; tidak ada berkas sementara, job antrean, atau perubahan data. `export` didaftarkan sebelum `/admin/laporan/{order}` dan `{order}` memakai `->whereNumber('order')`.
 

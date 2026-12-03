@@ -9,7 +9,9 @@ namespace App\Support;
  * - pemisah `;` supaya Excel dengan locale Indonesia tidak menumpuk kolom,
  * - BOM UTF-8 agar huruf beraksen tetap terbaca,
  * - angka Rupiah ditulis integer mentah agar bisa dijumlahkan,
- * - kode dan nomor antrean dipaksa teks agar nol depan tidak hilang.
+ * - tanggal dan jam dipisah serta dipaksa teks agar tidak terpotong oleh lebar
+ *   kolom bawaan Excel; kode dan nomor antrean juga dipaksa teks agar nol depan
+ *   tidak hilang.
  */
 class LaporanCsv
 {
@@ -20,6 +22,7 @@ class LaporanCsv
      */
     public const KOLOM = [
         'Tanggal',
+        'Jam',
         'Kode',
         'Antrean',
         'Pelanggan',
@@ -52,9 +55,10 @@ class LaporanCsv
     public function tulisTransaksi($keluaran, array $transaksi): void
     {
         $this->baris($keluaran, [
-            (string) ($transaksi['created_iso'] ?? ''),
-            $this->kode($transaksi['code'] ?? null),
-            $this->kode($transaksi['queue'] ?? null),
+            $this->teksPaksa($transaksi['created_date'] ?? null),
+            $this->teksPaksa($transaksi['created_time'] ?? null),
+            $this->teksPaksa($transaksi['code'] ?? null),
+            $this->teksPaksa($transaksi['queue'] ?? null),
             $this->teks($transaksi['customer'] ?? null),
             $this->teks($transaksi['tipe_pesanan_label'] ?? null),
             $this->teks($transaksi['method_label'] ?? null),
@@ -95,10 +99,13 @@ class LaporanCsv
     }
 
     /**
-     * Kode pesanan dan nomor antrean dipaksa menjadi teks di Excel lewat
-     * rumus `="..."`; tanpa ini `007` berubah menjadi `7`.
+     * Tanggal, jam, kode pesanan, dan nomor antrean dipaksa menjadi teks di
+     * Excel lewat rumus `="..."`. Tanpa ini `007` berubah menjadi `7`, dan
+     * tanggal-waktu `Y-m-d H:i` terpotong atau tampil `########` karena lebar
+     * kolom bawaan CSV hanya sekitar 8 karakter. Karena itu tanggal (`d/m/y`)
+     * dan jam (`H:i`) ditulis sebagai dua kolom pendek.
      */
-    private function kode(?string $nilai): string
+    private function teksPaksa(?string $nilai): string
     {
         $nilai = (string) $nilai;
 

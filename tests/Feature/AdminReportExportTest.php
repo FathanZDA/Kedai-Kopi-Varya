@@ -129,7 +129,7 @@ class AdminReportExportTest extends TestCase
 
         $baris = $this->pecahBaris($this->unduh());
 
-        $this->assertSame('="BARU0002"', $baris[1][1]);
+        $this->assertSame('="BARU0002"', $baris[1][2]);
     }
 
     public function test_csv_memakai_pemisah_titik_koma_dan_bom_utf8(): void
@@ -144,7 +144,7 @@ class AdminReportExportTest extends TestCase
         $baris = $this->pecahBaris($respons);
 
         $this->assertSame(LaporanCsv::KOLOM, $baris[0]);
-        $this->assertCount(11, $baris[0]);
+        $this->assertCount(12, $baris[0]);
     }
 
     public function test_nomor_antrean_dan_kode_tetap_teks(): void
@@ -153,8 +153,18 @@ class AdminReportExportTest extends TestCase
 
         $baris = $this->pecahBaris($this->unduh());
 
-        $this->assertSame('="ABCD1234"', $baris[1][1]);
-        $this->assertSame('="007"', $baris[1][2]);
+        $this->assertSame('="ABCD1234"', $baris[1][2]);
+        $this->assertSame('="007"', $baris[1][3]);
+    }
+
+    public function test_tanggal_dan_jam_terisi_dan_dipaksa_teks(): void
+    {
+        $this->buatOrder(['dibuat_pada' => '2026-12-01 10:00:00']);
+
+        $baris = $this->pecahBaris($this->unduh());
+
+        $this->assertSame('="01/12/26"', $baris[1][0]);
+        $this->assertSame('="10:00"', $baris[1][1]);
     }
 
     public function test_nilai_berbahaya_tidak_menjadi_formula(): void
@@ -163,7 +173,7 @@ class AdminReportExportTest extends TestCase
 
         $baris = $this->pecahBaris($this->unduh());
 
-        $this->assertSame("'=1+1", $baris[1][3]);
+        $this->assertSame("'=1+1", $baris[1][4]);
     }
 
     public function test_order_dibatalkan_tetap_muncul_dengan_statusnya(): void
@@ -176,8 +186,8 @@ class AdminReportExportTest extends TestCase
 
         $baris = $this->pecahBaris($this->unduh());
 
-        $this->assertSame('="BATAL001"', $baris[1][1]);
-        $this->assertSame('Dibatalkan', $baris[1][6]);
+        $this->assertSame('="BATAL001"', $baris[1][2]);
+        $this->assertSame('Dibatalkan', $baris[1][7]);
     }
 
     public function test_bulan_tidak_valid_jatuh_ke_bulan_berjalan(): void
