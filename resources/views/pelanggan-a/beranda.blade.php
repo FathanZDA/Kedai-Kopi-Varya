@@ -4,7 +4,7 @@
     <div data-landing-animations>
         <x-public.ticker :store="$store" />
 
-        <x-pelanggan-a.partials.hero :promos="$promos" />
+        <x-pelanggan-a.partials.hero :promos="$promos" :store="$store" />
 
         <x-pelanggan-a.partials.tentang :store="$store" />
 

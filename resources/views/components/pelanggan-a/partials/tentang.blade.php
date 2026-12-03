@@ -19,7 +19,7 @@
         <div class="about-shadow flex flex-col justify-between gap-8 bg-surface p-6 sm:p-8" data-reveal data-reveal-delay="80">
             <div>
                 <p class="font-display text-sm font-bold tracking-wide text-varya-dark uppercase">
-                    Sejak. 2024 <span class="mx-1 opacity-50">•</span> Kedai Varya
+                    Sejak. 2026 <span class="mx-1 opacity-50">•</span> Kedai Varya
                 </p>
 
                 <hr class="mt-4 mb-6 border-line-strong">

@@ -8,6 +8,7 @@ use App\Models\Promo;
 use App\Models\StoreHour;
 use App\Models\StoreSetting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 /**
  * Data kanonik untuk halaman publik (Pelanggan A), Pelanggan B, kasir, dan
@@ -71,32 +72,36 @@ class PelangganASeeder extends Seeder
             );
         }
 
+        // Tanggal promo relatif terhadap hari seed agar banner tetap aktif
+        // kapan pun database dibuat ulang (data ini bisa diubah admin).
+        $hariIni = Carbon::now('Asia/Jakarta');
+
         $promos = [
             [
                 'judul' => 'Ngopi Sore Varya',
                 'deskripsi' => 'Nikmati potongan harga untuk semua kopi susu setiap hari pukul 15.00-18.00.',
-                'gambar' => 'images/menus/caramel-macchiato.jpg',
+                'gambar' => 'images/promos/unggahan-promo-4O0NMxUNwcdpazF0bCP7g8ya.png',
                 'urutan' => 1,
                 'aktif' => true,
-                'mulai' => '2026-10-01',
-                'berakhir' => '2026-12-31',
+                'mulai' => $hariIni->copy()->subMonths(2)->toDateString(),
+                'berakhir' => $hariIni->copy()->addMonths(6)->toDateString(),
             ],
             [
                 'judul' => 'Paket Nongkrong',
                 'deskripsi' => 'Dua kopi pilihan plus satu camilan favorit untuk teman ngobrol sore ini.',
-                'gambar' => 'images/menus/roti-bakar-mix.jpg',
+                'gambar' => 'images/promos/unggahan-promo-rjUCYy9fqVaII8EmUb8hWV4P.jpg',
                 'urutan' => 2,
                 'aktif' => true,
-                'mulai' => '2026-10-05',
-                'berakhir' => '2026-11-30',
+                'mulai' => $hariIni->copy()->subWeeks(3)->toDateString(),
+                'berakhir' => $hariIni->copy()->addMonths(4)->toDateString(),
             ],
             [
                 'judul' => 'Matcha Season',
                 'deskripsi' => 'Varian matcha creamy dengan harga spesial selama musim hujan.',
-                'gambar' => 'images/menus/matcha-creamy.jpg',
+                'gambar' => 'images/promos/unggahan-promo-VsrNg0cQKJpkWvBIfSZQAsU0.jpeg',
                 'urutan' => 3,
                 'aktif' => true,
-                'mulai' => '2026-10-10',
+                'mulai' => $hariIni->copy()->subMonths(1)->toDateString(),
                 'berakhir' => null,
             ],
         ];
@@ -120,6 +125,7 @@ class PelangganASeeder extends Seeder
                 'alamat' => 'Jl. Raya Wonokromo No.16, Wonokromo, Kec. Wonokromo, Surabaya, Jawa Timur 60243',
                 'maps_url' => 'https://maps.google.com/?q=Kedai+Kopi+Varya+Wonokromo+Surabaya',
                 'maps_embed' => null,
+                'foto_tentang' => 'images/toko/unggahan-iqMXjn7n4CK62ea73GEplpBy.webp',
                 'telepon' => '+62 812 3456 7890',
                 'whatsapp' => '6281234567890',
                 'instagram' => '@kedaikopivarya',

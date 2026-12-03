@@ -6,7 +6,7 @@
                  active="pesanan-baru"
                  :kasir="$kasir"
                  description="Buat pesanan tunai pelanggan di kasir Kedai Kopi Varya.">
-    <div data-kasir-pesanan-baru>
+    <div data-kasir-pesanan-baru class="pb-24 xl:pb-0">
         <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
             {{-- Panel menu --}}
             <section class="min-w-0" aria-labelledby="menu-panel-title">
@@ -95,7 +95,7 @@
                                 <button type="button"
                                         data-add-to-cart
                                         @disabled(! $menu['available'])
-                                        class="absolute right-2 bottom-2 grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-varya-dark text-xl leading-none font-bold text-white shadow-[2px_2px_0_0_#1b1c1d] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-[#d8d5cc] disabled:text-muted disabled:shadow-none"
+                                        class="absolute right-2 bottom-2 grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-varya-dark text-xl leading-none font-bold text-white shadow-[2px_2px_0_0_#1b1c1d] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:border-line-strong disabled:bg-[#d8d5cc] disabled:text-muted disabled:shadow-none"
                                         aria-label="Tambah {{ $menu['name'] }} ke pesanan">
                                     +
                                 </button>
@@ -121,8 +121,20 @@
                 </p>
             </section>
 
-            {{-- Panel pesanan --}}
-            <aside class="kasir-card xl:sticky xl:top-[92px]" aria-labelledby="order-panel-title">
+            {{-- Panel pesanan: drawer di layar kecil, kolom lengket di desktop. --}}
+            <div data-order-panel-backdrop hidden class="fixed inset-0 z-40 bg-ink/50 backdrop-blur-[2px] xl:hidden"></div>
+
+            <aside data-order-panel
+                   class="kasir-card fixed inset-x-0 bottom-0 z-50 max-h-[88vh] translate-y-full overflow-y-auto transition-transform duration-200 xl:static xl:top-[92px] xl:z-auto xl:max-h-none xl:translate-y-0 xl:overflow-visible"
+                   aria-labelledby="order-panel-title">
+                <div class="flex items-center justify-between gap-2 border-b-2 border-ink bg-[#f3f1e7] px-4 py-3 xl:hidden">
+                    <p class="tag text-[12px] font-bold text-varya-dark">// Panel Pesanan</p>
+                    <button type="button" data-order-panel-close
+                            class="tag rounded border-2 border-ink bg-kasir-panel px-3 py-2 text-[12px] font-bold shadow-[2px_2px_0_0_#1b1c1d]">
+                        Tutup
+                    </button>
+                </div>
+
                 <div class="border-b-2 border-ink p-4">
                     <h2 id="order-panel-title" class="sr-only">Panel pesanan</h2>
 
@@ -242,6 +254,23 @@
                     </button>
                 </div>
             </aside>
+        </div>
+
+        {{-- Ringkasan pesanan lengket di layar kecil. --}}
+        <div data-order-bar class="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-kasir-panel px-4 py-3 shadow-[0_-4px_12px_rgba(27,28,29,0.12)] xl:hidden">
+            <div class="mx-auto flex max-w-[720px] items-center gap-3">
+                <div class="min-w-0 flex-1">
+                    <p class="tag text-[11px] font-bold text-muted"><span data-order-bar-count>0</span> item pesanan</p>
+                    <p data-order-bar-total class="font-display text-[18px] leading-tight font-black text-varya-dark">Rp 0</p>
+                </div>
+
+                <button type="button" data-order-panel-open
+                        class="tag flex shrink-0 items-center gap-2 rounded-md border-2 border-ink bg-varya-dark px-4 py-3 text-[12px] font-bold text-white shadow-[2px_2px_0_0_#1b1c1d]">
+                    Lihat Pesanan
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+                </button>
+            </div>
         </div>
 
         {{-- Modal catatan item --}}

@@ -240,6 +240,38 @@ class PelangganATest extends TestCase
         $this->assertSame('08.00 - 23.00', StoreSetting::instance()->hours_summary);
     }
 
+    public function test_chip_jam_buka_mengikuti_jam_hari_ini(): void
+    {
+        $hariIni = (int) now('Asia/Jakarta')->format('w');
+
+        StoreHour::query()->where('hari', $hariIni)->update([
+            'jam_buka' => '09:30:00',
+            'jam_tutup' => '21:15:00',
+            'tutup' => false,
+        ]);
+
+        $this->get('/')->assertSee('Buka // 09.30 - 21.15 WIB');
+        $this->get('/pesan')->assertSee('Buka // 09.30 - 21.15 WIB');
+    }
+
+    public function test_chip_jam_buka_menampilkan_tutup_hari_ini(): void
+    {
+        $hariIni = (int) now('Asia/Jakarta')->format('w');
+
+        StoreHour::query()->where('hari', $hariIni)->update(['tutup' => true]);
+
+        $this->get('/')
+            ->assertSee('Tutup // Hari Ini')
+            ->assertDontSee('Buka // 08.00 - 23.00 WIB');
+    }
+
+    public function test_chip_jam_buka_fallback_saat_data_jam_kosong(): void
+    {
+        StoreHour::query()->delete();
+
+        $this->get('/')->assertSee('Buka // 08.00 - 23.00 WIB');
+    }
+
     public function test_admin_dan_kasir_memakai_data_database(): void
     {
         $admin = User::factory()->create(['role' => UserRole::Admin]);
@@ -254,6 +286,16 @@ class PelangganATest extends TestCase
             ->get('/kasir/pesanan/baru')
             ->assertStatus(200)
             ->assertSee('Varya Signature');
+    }
+
+    public function test_tahun_berdiri_menampilkan_2026(): void
+    {
+        foreach (['/', '/tentang', '/pesan'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('Sejak. 2026')
+                ->assertDontSee('2024');
+        }
     }
 
     public function test_uri_admin_lama_dialihkan_ke_dashboard(): void

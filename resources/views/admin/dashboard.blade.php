@@ -249,7 +249,7 @@
                             </p>
                         </div>
 
-                        <div class="shrink-0 border-l-2 border-ink pl-3 sm:pl-4">
+                        <div class="w-full shrink-0 border-t-2 border-ink pt-3 sm:w-auto sm:border-t-0 sm:border-l-2 sm:pt-0 sm:pl-4">
                             <p class="tag text-[12px] font-bold text-muted">Total Pendapatan</p>
                             <p class="font-display text-[24px] leading-none font-black text-varya-dark">
                                 Rp {{ number_format($ringkasan['revenue'], 0, ',', '.') }}
